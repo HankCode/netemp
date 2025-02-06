@@ -1,0 +1,21 @@
+{
+  "HomePage": {
+    "title": "Hej världen!",
+    "about": "Gå till om oss sidan"
+  },
+  "ConsultUs": {
+    "title": "Kontakta oss",
+    "p-1": "Fyll i formuläret nedan så återkommer vi till dig så snart som möjligt.",
+    "label-1": "Namn",
+    "label-2": "E-post",
+    "label-3": "Meddelande",
+    "placeholder-1": "John Doe",
+    "placeholder-2": "example@domain.com",
+    "placeholder-3": "Skriv ditt meddelande här..",
+    "button": "Boka en gratis konsultation",
+    "button-2": "Boka en gratis konsultation",
+    "button-3": "Skicka meddelande",
+    "button-4": "Skickar..",
+    "error-message": "Detta fält är obligatoriskt."
+  }
+}
