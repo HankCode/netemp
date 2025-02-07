@@ -1,21 +1,13 @@
 {
   "HomePage": {
-    "title": "Hello world!",
-    "about": "Go to the about page"
-  },
-  "ConsultUs": {
-    "title": "Contact us",
-    "p-1": "Please fill in your details below and we will contact you as soon as possible.",
-    "label-1": "Name",
-    "label-2": "E-mail",
-    "label-3": "Message",
-    "placeholder-1": "John Doe",
-    "placeholder-2": "example@domain.com",
-    "placeholder-3": "Write your message here...",
-    "button": "Book a free consultation",
-    "button-2": "Book a free consultation",
-    "button-3": "Send message",
-    "button-4": "Sending..",
-    "error-message": "This field is required."
+    "hero": {
+      "mainHeading": "Hello world!",
+      "subHeading": "This is a simple example of how to use react-intl with create-react-app",
+      "mainctabutton": "Go to the about page"
+    },
+    "about": {
+      "p-1": "We are a team",
+      "p-2": "of software engineers, designers, SEO experts and digital marketers wanting to help you win online. We know the competition for clients in todays world is though. Thats why we stay ahead of the curve with the latest tools, techniques, and trends—helping our clients get an edge over their competition and achieve sustainable growth."
+    }
   }
 }

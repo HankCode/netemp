@@ -1,6 +1,5 @@
 import "@app/globals.css";
 import { cn } from "@lib/utils";
-import { ThemeProvider } from "@components/providers";
 import { getMessages } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
 import localFont from "next/font/local";
@@ -49,21 +48,14 @@ export default async function RootLayout({
         className={cn("min-h-screen bg-background font-sans antialiased", StyreneFont.className)}
       >
         <NextIntlClientProvider messages={messages}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <div className="relative min-h-screen bg-white dark:bg-black">
-              <HeroBackground />
-              <div className="relative z-10">
-                <Header />
-                {children}
-                <Footer />
-              </div>
+          <div className="relative min-h-screen bg-white dark:bg-black">
+            <HeroBackground />
+            <div className="relative z-10">
+              <Header />
+              {children}
+              <Footer />
             </div>
-          </ThemeProvider>
+          </div>
         </NextIntlClientProvider>
       </body>
     </html>
