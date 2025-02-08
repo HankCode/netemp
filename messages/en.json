@@ -1,13 +1,29 @@
 {
   "HomePage": {
     "hero": {
-      "mainHeading": "Hello world!",
-      "subHeading": "This is a simple example of how to use react-intl with create-react-app",
-      "mainctabutton": "Go to the about page"
+      "mainHeading-1": "Boost your digital presence",
+      "mainHeading-2": "supercharge your leads",
+      "subHeading": "We craft all-inclusive digital solutions designed to give you an edge over your competition."
     },
     "about": {
       "p-1": "We are a team",
-      "p-2": "of software engineers, designers, SEO experts and digital marketers wanting to help you win online. We know the competition for clients in todays world is though. Thats why we stay ahead of the curve with the latest tools, techniques, and trends—helping our clients get an edge over their competition and achieve sustainable growth."
+      "p-2": "of developers, designers, SEO experts and digital strategists. We understand that the competition for clients in the online space today is tougher than ever. Our mission is to stay on top with the latest tech, tools, and trends—to give our clients a digital competitive edge and sustainalbe growth.",
+      "main-cta": "Book a Free Consultation"
     }
+  },
+  "ConsultUs": {
+    "title": "Contact Us",
+    "p-1": "Fill out the form below, and we will get back to you as soon as possible.",
+    "label-1": "Name",
+    "label-2": "Email",
+    "label-3": "Message",
+    "placeholder-1": "John Doe",
+    "placeholder-2": "example@domain.com",
+    "placeholder-3": "Write your message here..",
+    "button": "Book a Free Consultation",
+    "button-2": "Book a Free Consultation",
+    "button-3": "Send Message",
+    "button-4": "Sending..",
+    "error-message": "This field is required."
   }
 }

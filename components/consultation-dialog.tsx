@@ -86,62 +86,68 @@ const ConsultationDialog = ({ button }: PropTypes) => {
 
   return (
     <Credenza open={isOpen} onOpenChange={setIsOpen}>
-      <CredenzaTrigger asChild>
-        {button}
-        {/* <Button iconPlacement="right" Icon={ArrowRight}>
-          {section === "hero" ? t("button") : t("button-2")}
-        </Button> */}
-      </CredenzaTrigger>
-      <CredenzaContent>
+      <CredenzaTrigger asChild>{button}</CredenzaTrigger>
+      <CredenzaContent className="bg-primary">
         <CredenzaHeader>
-          <CredenzaTitle>{t("title")}</CredenzaTitle>
-          <CredenzaDescription>{t("p-1")}</CredenzaDescription>
+          <CredenzaTitle className="text-black">{t("title")}</CredenzaTitle>
+          <CredenzaDescription className="text-black">{t("p-1")}</CredenzaDescription>
         </CredenzaHeader>
         <CredenzaBody>
           <form className="mb-6 lg:mb-0" onSubmit={handleSubmit(onSubmit)} noValidate>
-            <div className="flex flex-col space-y-2 mb-4">
+            <div className="flex flex-col space-y-4 mb-6">
               <LabelInputContainer>
-                <Label htmlFor="name">{t("label-1")}</Label>
+                <Label htmlFor="name" className="">
+                  {t("label-1")}
+                </Label>
                 <Input
                   id="name"
                   {...register("name")}
                   placeholder={t("placeholder-1")}
                   type="text"
+                  className=" border-white/40 placeholder:text-white/40 focus:border-white/20 bg-transparent"
                   aria-invalid={!!errors.name}
                 />
-                {errors.name && <span className="text-red-500 text-sm">{errors.name.message}</span>}
+                {errors.name && (
+                  <span className="text-destructive text-sm">{errors.name.message}</span>
+                )}
               </LabelInputContainer>
               <LabelInputContainer>
-                <Label htmlFor="email">{t("label-2")}</Label>
+                <Label htmlFor="email" className="">
+                  {t("label-2")}
+                </Label>
                 <Input
                   id="email"
                   {...register("email")}
                   placeholder={t("placeholder-2")}
                   type="email"
+                  className=" border-white/40 placeholder:text-white/40 focus:border-white/20 bg-transparent"
                   aria-invalid={!!errors.email}
                 />
                 {errors.email && (
-                  <span className="text-red-500 text-sm">{errors.email.message}</span>
+                  <span className="text-destructive text-sm">{errors.email.message}</span>
                 )}
               </LabelInputContainer>
               <LabelInputContainer>
-                <Label htmlFor="message">{t("label-3")}</Label>
+                <Label htmlFor="message" className="">
+                  {t("label-3")}
+                </Label>
                 <Textarea
                   id="message"
                   {...register("message")}
                   placeholder={t("placeholder-3")}
                   rows={5}
+                  className=" border-white/40 placeholder:text-white/40 focus:border-white/20 resize-none bg-transparent"
                   aria-invalid={!!errors.message}
                 />
                 {errors.message && (
-                  <span className="text-red-500 text-sm">{errors.message.message}</span>
+                  <span className="text-destructive text-sm">{errors.message.message}</span>
                 )}
               </LabelInputContainer>
             </div>
             <Button
-              variant="shine"
+              variant="default"
               disabled={loading || !isValid}
-              className="w-full lg:w-auto"
+              className="w-full lg:w-auto bg-white hover:bg-white/90 text-black"
               type="submit"
             >
               {loading ? (
@@ -150,9 +156,10 @@ const ConsultationDialog = ({ button }: PropTypes) => {
                   {t("button-4")}
                 </div>
               ) : (
-                <>
-                  {t("button-3")} <Rocket size={20} className="pl-2" />
-                </>
+                <div className="flex items-center">
+                  <span>{t("button-3")}</span>
+                  <Rocket className="ml-2 h-5 w-5" />
+                </div>
               )}
             </Button>
           </form>

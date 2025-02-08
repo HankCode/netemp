@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { LanguageSwitcher } from "../LanguageSwitcher";
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 const Header = () => {
   const [loading, setLoading] = useState(false);
@@ -40,35 +41,34 @@ const Header = () => {
         <div className="mx-auto max-w-screen-xl w-full md:px-20 sm:px-10 px-4">
           <header
             className={`${
-              isScrolled ? "h-12 xl:h-16" : "xl:h-32 h-16"
+              isScrolled ? "h-12 xl:h-16" : "xl:h-24 h-16"
             } flex items-center justify-between`}
           >
-            <div
-              className={cn(
-                "transform transition-transform duration-300 ease-in-out origin-left mx-auto"
-              )}
+            <Link
+              href="/"
+              className={cn("transform transition-transform duration-300 ease-in-out origin-left")}
             >
               <img
                 alt="logo"
                 className={`${
-                  isScrolled ? "xl:w-44 w-40" : "xl:w-60 w-44"
+                  isScrolled ? "xl:w-44 w-40" : "xl:w-56 w-44"
                 } hover:scale-105 transition-all duration-300 ease-in-out cursor-pointer`}
                 src="/img/logo/nordedge_transp_whitex.png"
               />
-            </div>
-            {/* <div className="flex items-center xl:space-x-2.5">
+            </Link>
+            <div className="flex items-center xl:space-x-2.5">
               <div>
                 <LanguageSwitcher />
               </div>
               <Button
                 size="header"
                 onClick={handlePulseEffect}
-                variant="outline"
-                className="bg-transparent border-zinc-600 bg-zinc-900 text-white"
+                variant="default"
+                className="bg-primary text-white"
               >
-                Get Started
+                Contact
               </Button>
-            </div> */}
+            </div>
           </header>
         </div>
         <div className="absolute bottom-0 left-0 w-full h-1">

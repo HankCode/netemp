@@ -1,7 +1,15 @@
 {
   "HomePage": {
-    "title": "Hej världen!",
-    "about": "Gå till om oss sidan"
+    "hero": {
+      "mainHeading-1": "Stärk din digitala närvaro,",
+      "mainHeading-2": "maximera din tillväxt",
+      "subHeading": "Vi skapar heltäckande digitala lösningar som ger dig det försprång du behöver för att lyckas online."
+    },
+    "about": {
+      "p-1": "Vi är ett team",
+      "p-2": "a utvecklare, designers, SEO-experter och digitala strateger som förstår att den digitala konkurrensen om kunderna idag är hårdare än någonsin. Vårt uppdrag är att ligga i framkant med de senaste verktygen, teknikerna och trenderna – för att kunna ge dig ett försprång gentemot dina konkurrenter.",
+      "main-cta": "Boka en gratis konsultation"
+    }
   },
   "ConsultUs": {
     "title": "Kontakta oss",

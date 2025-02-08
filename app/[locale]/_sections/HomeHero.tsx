@@ -1,79 +1,75 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Container from "@/components/Container";
-import { Calendar } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import ConsultationDialog from "@/components/consultation-dialog";
+import Container from "@/components/Container";
+import { Button } from "@/components/ui/button";
+import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Highlight } from "@/components/ui/hero-highlight";
-import { RainbowButton } from "@/components/ui/rainbow-button";
-import { HeroKicker } from "./_components/HeroKicker";
+import { motion } from "framer-motion";
+import { useState } from "react";
+import BadgeButton from "./_components/badge-button";
 
 export default function HomeHero() {
-  const t = useTranslations("ConsultUs");
+  const [isHovered, setIsHovered] = useState(false);
+
+  const scrollToNextSection = () => {
+    const nextSection = document.getElementById("about");
+    if (nextSection) {
+      nextSection.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const t = useTranslations("HomePage");
   return (
-    <Container section>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="text-center z-10 px-4 max-w-6xl mx-auto flex flex-col space-y-10"
-      >
-        <div className="space-y-3.5 flex flex-col">
-          <div>
-            {/* <HeroKicker /> */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.8 }}
-              className="text-4xl md:text-6xl xl:text-7xl font-normal mb-5 text-gray-800 dark:text-white transition-colors duration-300 xl:leading-[1.2]"
-            >
-              Get{" "}
-              {/* <span className="font-medium bg-gradient-to-r from-purple-300 via-blue-500 to-indigo-300 inline-block text-transparent bg-clip-text"> */}
-              <span className="font-medium text-zinc-400">an edge</span> over your competition today
-              {/* <Highlight className="text-black dark:text-white">digital horizons</Highlight> */}
-            </motion.h1>
+    <div className="relative min-h-screen overflow-hidden">
+      {/* Video Background */}
+      <div className="absolute inset-0">
+        <video autoPlay muted loop playsInline className="absolute h-full w-full object-cover">
+          <source src="/video/hero_bg_video.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black/80" />
+
+      {/* Content */}
+      <Container className="relative z-40 text-white text-center pt-48 xl:pt-60 pb-40">
+        <BadgeButton />
+        <div className="relative text-[70px] font-medium max-w-6xl leading-tight mx-auto">
+          {t("hero.mainHeading-1")}
+          <br />
+          <div className="bg-gradient-to-r from-primary via-purple-300 to-red-400 inline-block text-transparent bg-clip-text">
+            {t("hero.mainHeading-2")}
           </div>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="text-lg md:text-2xl mx-auto font-sans text-muted-foreground dark:text-zinc-400"
-          >
-            Empower your digital presence through
-            <br /> proven methods and cutting-edge AI technology.
-          </motion.p>
         </div>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-          className="flex flex-col sm:flex-row justify-center gap-4"
+        <p className="mb-10 mt-8 max-w-[625px] mx-auto text-zinc-200 leading-relaxed text-lg xl:text-[22px]">
+          {t("hero.subHeading")}
+        </p>
+        <motion.button
+          className="group flex flex-col items-center cursor-pointer mx-auto"
+          onHoverStart={() => setIsHovered(true)}
+          onHoverEnd={() => setIsHovered(false)}
+          onClick={scrollToNextSection}
+          whileHover={{ scale: 1.1 }}
+          transition={{ type: "spring", stiffness: 400, damping: 10 }}
         >
-          {/* <RainbowButton>
-            <Calendar className="mr-2 !h-5 !w-5" />
-            {t("button")}
-          </RainbowButton> */}
-          <ConsultationDialog
-            button={
-              <Button
-                size="lg"
-                className="bg-gradient-to-r from-blue-700 to-primary hover:from-blue-600 hover:to-primary text-white font-semibold px-6 shadow-lg transition-all duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-opacity-50"
-              >
-                <Calendar className="mr-1.5 !h-5 !w-5" />
-                {t("button")}
-              </Button>
-              // <>
-              //   <RainbowButton>
-              //     <Calendar className="mr-2 !h-5 !w-5" />
-              //     {t("button")}
-              //   </RainbowButton>
-              // </>
-            }
-          />
-        </motion.div>
-      </motion.div>
-    </Container>
+          <span className="sr-only">Scroll to next section</span>
+          <motion.div
+            animate={{
+              y: [0, 10, 0],
+              transition: {
+                duration: isHovered ? 0.5 : 1.5,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "easeInOut",
+              },
+            }}
+          >
+            <ChevronDown size={100} className="text-primary" />
+          </motion.div>
+          {/* <span className="text-sm mt-2 transition-colors">Infinity</span> */}
+        </motion.button>
+        {/* <ConsultationDialog button={<Button size="lg">Start journey</Button>} /> */}
+      </Container>
+    </div>
   );
 }

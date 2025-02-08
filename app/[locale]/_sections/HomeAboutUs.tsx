@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Calendar } from "lucide-react";
 import ButtonGrid from "./_components/button-grid";
 import { FlipWords } from "./_components/hero-flip-words";
+import TextGradientScroll from "@/components/ui/text-gradient-scroll";
+import { useTranslations } from "next-intl";
 
 const avatars = [
   {
@@ -34,19 +36,26 @@ const avatars = [
 ];
 
 export function HomeAbout() {
+  const t = useTranslations("HomePage");
   return (
     // <section className="bg-[#020305]/20">
     <>
-      <section className="bg-transparent text-white">
+      <section className="bg-transparent text-white" id="about">
         <Container section className="">
-          <div className="xl:text-2xl text-lg max-w-4xl mx-auto text-center !leading-[1.6]">
-            We are a team
+          <div className="xl:text-2xl text-lg max-w-4xl mx-auto text-center !leading-[1.7]">
+            {t("about.p-1")}
+
             <AvatarCircles className="px-2 mx-1 align-middle" numPeople={5} avatarUrls={avatars} />
+            {t("about.p-2")}
+          </div>
+          {/* <TextGradientScroll
+            className="xl:text-2xl text-lg max-w-4xl mx-auto !text-center !leading-[1.6]"
+            text="We are a team
             of developers, designers, SEO experts and digital strategists who understands that the
             competition online today for clients is though. So we stay up to date with the latest
             tools, techniques, and trends—making sure you get an edge over your online competition
-            and hypercharge your growth.
-          </div>
+            and hypercharge your growth."
+          /> */}
           <div className="mt-12 text-center">
             <ButtonGrid />
           </div>
@@ -56,12 +65,12 @@ export function HomeAbout() {
                 // <EyeCatchingButton_v1 className="px-10 h-12 bg-white text-base">
                 <Button
                   variant="ghost"
-                  className="border-[1px] border-purple-500 !hover:border-white !hover:bg-transparent !hover:text-white"
+                  size="lg"
+                  className="border-[1px] border-primary !hover:border-white !hover:bg-transparent !hover:text-white"
                 >
                   {/* <Calendar className="mr-1.5 !h-5 !w-5" /> */}
-                  <Calendar className="mr-1.5 !h-5 !w-5" />
-                  {/* {t("button")} */}
-                  Book a free consultation
+                  <Calendar className="mr-1.5 h-4 w-4" />
+                  {t("about.main-cta")}
                 </Button>
               }
             />
