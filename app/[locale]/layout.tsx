@@ -7,14 +7,12 @@ import Header from "@/components/header";
 import HeroBackground from "./_sections/_components/HeroBackground";
 import Footer from "@/components/footer";
 import { Inter, Open_Sans, Poppins } from "next/font/google";
-
-const openSans = Open_Sans({ subsets: ["latin"] });
+import { Toaster } from "@/components/ui/toaster";
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
-const inter = Inter({ subsets: ["latin"] });
 
 const StyreneFont = localFont({
   src: [
@@ -63,6 +61,7 @@ export default async function RootLayout({
               <Footer />
             </div>
           </div>
+          <Toaster />
         </NextIntlClientProvider>
       </body>
     </html>

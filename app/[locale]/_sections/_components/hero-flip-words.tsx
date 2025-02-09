@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useLocale } from "next-intl";
 import { cn } from "@/lib/utils";
 
-const wordsEn = ["Magical", "Transformative", "Beautiful", "Modern", "AI-charged"];
+const wordsEn = ["new leads", "revenue", "efficiency", "business", "success"];
 const wordsSv = ["Magiska", "Transformativa", "Vackra", "Moderna", "AI-boostade"];
 
 export const FlipWords = ({

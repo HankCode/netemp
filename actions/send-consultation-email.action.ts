@@ -22,7 +22,7 @@ export const sendConsultationEmail = async (data: FormData) => {
     }
 
     await resend.emails.send({
-      to: process.env.CONTACT_EMAIL || "default@example.com",
+      to: "henrik@nordedge.io",
       from: `Website <${process.env.FROM_EMAIL || "noreply@example.com"}>`,
       subject: "New Contact Form Submission",
       html: `

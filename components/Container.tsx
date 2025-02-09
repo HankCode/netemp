@@ -13,7 +13,7 @@ const Container = ({ className, children, page = false, section = false }: PropT
     <div
       className={cn(
         className,
-        "mx-auto max-w-screen-xl w-full md:px-20 sm:px-10 px-5",
+        "mx-auto max-w-screen-2xl w-full md:px-20 sm:px-10 px-5",
         page && "mt-20 sm:mt-28 ",
         section && "py-20 md:py-32"
       )}

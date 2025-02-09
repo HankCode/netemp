@@ -14,7 +14,6 @@ import { Label } from "./ui/label";
 import { Input } from "./ui/input";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
-import { Rocket } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
@@ -22,11 +21,13 @@ import { sendConsultationEmail } from "@/actions/send-consultation-email.action"
 import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { PaperPlaneIcon } from "@radix-ui/react-icons";
+import { useDiscordMessage } from "@/hooks/use-discord-message";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
+  message: z.string().min(6, "Message must be at least 6 characters"),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -36,6 +37,7 @@ type PropTypes = {
 };
 
 const ConsultationDialog = ({ button }: PropTypes) => {
+  const { sendMessage } = useDiscordMessage();
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const t = useTranslations("ConsultUs");
@@ -45,10 +47,10 @@ const ConsultationDialog = ({ button }: PropTypes) => {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isValid },
+    formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    mode: "onChange",
+    mode: "onSubmit", // Changed from onChange to onSubmit
   });
 
   const onSubmit = async (data: FormData) => {
@@ -57,13 +59,23 @@ const ConsultationDialog = ({ button }: PropTypes) => {
       const result = await sendConsultationEmail(data);
 
       if (!result.errorMessage) {
+        // Send Discord message
+        await sendMessage(
+          `🎉 New Consultation Request!\n**Name:** ${data.name}\n**Email:** ${data.email}\n**Message:** ${data.message}`
+        );
+
+        // Show success toast
         toast({
+          title: "Success",
           description: t("success-message"),
           duration: 5000,
         });
+
+        // Reset form and close dialog
         reset();
         setIsOpen(false);
       } else {
+        // Show error toast with specific message
         toast({
           variant: "destructive",
           title: t("error-title"),
@@ -73,6 +85,7 @@ const ConsultationDialog = ({ button }: PropTypes) => {
       }
     } catch (error) {
       console.error("Form submission error:", error);
+      // Show error toast
       toast({
         variant: "destructive",
         title: t("error-title"),
@@ -87,7 +100,7 @@ const ConsultationDialog = ({ button }: PropTypes) => {
   return (
     <Credenza open={isOpen} onOpenChange={setIsOpen}>
       <CredenzaTrigger asChild>{button}</CredenzaTrigger>
-      <CredenzaContent className="bg-primary">
+      <CredenzaContent className="">
         <CredenzaHeader>
           <CredenzaTitle className="text-black">{t("title")}</CredenzaTitle>
           <CredenzaDescription className="text-black">{t("p-1")}</CredenzaDescription>
@@ -104,7 +117,7 @@ const ConsultationDialog = ({ button }: PropTypes) => {
                   {...register("name")}
                   placeholder={t("placeholder-1")}
                   type="text"
-                  className=" border-white/40 placeholder:text-white/40 focus:border-white/20 bg-transparent"
+                  className=""
                   aria-invalid={!!errors.name}
                 />
                 {errors.name && (
@@ -120,7 +133,7 @@ const ConsultationDialog = ({ button }: PropTypes) => {
                   {...register("email")}
                   placeholder={t("placeholder-2")}
                   type="email"
-                  className=" border-white/40 placeholder:text-white/40 focus:border-white/20 bg-transparent"
+                  className=""
                   aria-invalid={!!errors.email}
                 />
                 {errors.email && (
@@ -136,7 +149,7 @@ const ConsultationDialog = ({ button }: PropTypes) => {
                   {...register("message")}
                   placeholder={t("placeholder-3")}
                   rows={5}
-                  className=" border-white/40 placeholder:text-white/40 focus:border-white/20 resize-none bg-transparent"
+                  className="-transparent"
                   aria-invalid={!!errors.message}
                 />
                 {errors.message && (
@@ -146,8 +159,8 @@ const ConsultationDialog = ({ button }: PropTypes) => {
             </div>
             <Button
               variant="default"
-              disabled={loading || !isValid}
-              className="w-full lg:w-auto bg-white hover:bg-white/90 text-black"
+              disabled={loading}
+              className="w-full lg:w-auto text-white"
               type="submit"
             >
               {loading ? (
@@ -158,7 +171,7 @@ const ConsultationDialog = ({ button }: PropTypes) => {
               ) : (
                 <div className="flex items-center">
                   <span>{t("button-3")}</span>
-                  <Rocket className="ml-2 h-5 w-5" />
+                  <PaperPlaneIcon className="ml-2 h-5 w-5" />
                 </div>
               )}
             </Button>

@@ -7,9 +7,10 @@ const BadgeButton = () => {
   return (
     <Badge
       variant="outline"
-      className="mb-3 cursor-pointer rounded-[14px] border border-black/10 bg-white text-base md:left-6"
+      className="mb-3 cursor-pointer rounded-[14px] border border-black/50 bg-pink-400 text-base md:left-6 text-zinc-300"
     >
-      <SparklesIcon className=" mr-2  fill-[#EEBDE0] stroke-1 text-neutral-800" /> Cellar Door
+      <SparklesIcon className=" mr-2  fill-[#EEBDE0] stroke-1 text-neutral-800" />
+      Empowering Businesses of Tomorrow
     </Badge>
   );
 };

@@ -5,6 +5,7 @@ import { LanguageSwitcher } from "../LanguageSwitcher";
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { ChatBubbleIcon, EnvelopeClosedIcon } from "@radix-ui/react-icons";
 
 const Header = () => {
   const [loading, setLoading] = useState(false);
@@ -38,7 +39,7 @@ const Header = () => {
               "bg-transparent"
         )}
       >
-        <div className="mx-auto max-w-screen-xl w-full md:px-20 sm:px-10 px-4">
+        <div className="mx-auto w-full md:px-20 sm:px-10 px-4">
           <header
             className={`${
               isScrolled ? "h-12 xl:h-16" : "xl:h-24 h-16"
@@ -51,7 +52,7 @@ const Header = () => {
               <img
                 alt="logo"
                 className={`${
-                  isScrolled ? "xl:w-44 w-40" : "xl:w-56 w-44"
+                  isScrolled ? "xl:w-44 w-36" : "xl:w-56 w-40"
                 } hover:scale-105 transition-all duration-300 ease-in-out cursor-pointer`}
                 src="/img/logo/nordedge_transp_whitex.png"
               />
@@ -67,6 +68,7 @@ const Header = () => {
                 className="bg-primary text-white"
               >
                 Contact
+                <EnvelopeClosedIcon className="w-4 h-4 ml-2" />
               </Button>
             </div>
           </header>
