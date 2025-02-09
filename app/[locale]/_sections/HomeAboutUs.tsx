@@ -4,34 +4,39 @@ import { AvatarCircles } from "@/components/ui/avatar-circles";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "lucide-react";
 import ButtonGrid from "./_components/button-grid";
-import { FlipWords } from "./_components/hero-flip-words";
-import TextGradientScroll from "@/components/ui/text-gradient-scroll";
 import { useTranslations } from "next-intl";
 
 const avatars = [
   {
-    imageUrl: "https://avatars.githubusercontent.com/u/16860528",
+    imageUrl: "/img/avatars/henrik.png",
     profileUrl: "https://github.com/dillionverma",
+    name: "Henrik Näsmark",
+    role: "CEO & Co-Founder / Full Stack Developer",
+    email: "henrik@nordedge.io",
   },
   {
-    imageUrl: "https://avatars.githubusercontent.com/u/20110627",
-    profileUrl: "https://github.com/tomonarifeehan",
-  },
-  {
-    imageUrl: "https://avatars.githubusercontent.com/u/106103625",
-    profileUrl: "https://github.com/BankkRoll",
-  },
-  {
-    imageUrl: "https://avatars.githubusercontent.com/u/59228569",
-    profileUrl: "https://github.com/safethecode",
-  },
-  {
-    imageUrl: "https://avatars.githubusercontent.com/u/59442788",
+    imageUrl: "/img/avatars/johan.png",
     profileUrl: "https://github.com/sanjay-mali",
+    role: "COO / SEO & Analytics",
+    name: "Johan Åberg",
   },
   {
-    imageUrl: "https://avatars.githubusercontent.com/u/89768406",
-    profileUrl: "https://github.com/itsarghyadas",
+    imageUrl: "/img/avatars/andreas.png",
+    profileUrl: "https://github.com/tomonarifeehan",
+    name: "Andreas Alnatour",
+    role: "Photographer / SEO & Analytics Expert",
+  },
+  {
+    imageUrl: "/img/avatars/per.png",
+    profileUrl: "https://github.com/BankkRoll",
+    name: "Per Solander",
+    role: "Art Director / Web Designer",
+  },
+  {
+    imageUrl: "/img/avatars/christopher.png",
+    profileUrl: "https://github.com/safethecode",
+    name: "Christopher Johnson",
+    role: "Photographer / SEO & Analytics Expert",
   },
 ];
 
