@@ -1,14 +1,32 @@
 {
   "HomePage": {
     "hero": {
-      "mainHeading-1": "Strenghten your digital strategy",
-      "mainHeading-2": "hypercharge your growth",
+      "mainHeading-1": "Boost your digital strategy",
+      "mainHeading-2": "maximize your growth",
       "subHeading": "We craft all-inclusive digital solutions designed to give you an edge over your online competition."
     },
     "about": {
       "p-1": "We are a team",
       "p-2": "of developers, designers, SEO experts and digital strategists. We understand that the competition for clients in the online space today is tougher than ever. Our mission is to stay at the forefront of the latest technology, tools, and trends—to give our clients sustainalbe growth and a digital edge over their competition.",
-      "main-cta": "Book a Free Consultation"
+      "main-cta": "Book a Free Consultation",
+      "grid-services": {
+        "service-1": {
+          "title": "Web Development",
+          "description": "We build custom websites that are fast, secure, and easy to manage."
+        },
+        "service-2": {
+          "title": "SEO Services",
+          "description": "We optimize your website to rank higher on search engines."
+        },
+        "service-3": {
+          "title": "Digital Marketing",
+          "description": "We create and manage online marketing campaigns to help you reach your target audience."
+        },
+        "service-4": {
+          "title": "Brand Design",
+          "description": "We design and develop e-commerce websites that help you sell more online."
+        }
+      }
     }
   },
   "ConsultUs": {
@@ -24,6 +42,10 @@
     "button-2": "Book a Free Consultation",
     "button-3": "Send Message",
     "button-4": "Sending..",
-    "error-message": "This field is required."
+    "error-message": "This field is required.",
+    "success-message": "Your message has been sent successfully."
+  },
+  "Common": {
+    "contact-button": "Contact"
   }
 }

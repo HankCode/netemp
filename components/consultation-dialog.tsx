@@ -23,6 +23,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PaperPlaneIcon } from "@radix-ui/react-icons";
 import { useDiscordMessage } from "@/hooks/use-discord-message";
+import { MessageCircle } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -171,7 +172,7 @@ const ConsultationDialog = ({ button }: PropTypes) => {
               ) : (
                 <div className="flex items-center">
                   <span>{t("button-3")}</span>
-                  <PaperPlaneIcon className="ml-2 h-5 w-5" />
+                  <MessageCircle className="ml-2 h-5 w-5" />
                 </div>
               )}
             </Button>

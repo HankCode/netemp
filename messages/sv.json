@@ -7,8 +7,26 @@
     },
     "about": {
       "p-1": "Vi är ett team",
-      "p-2": "a utvecklare, designers, SEO-experter och digitala strateger som förstår att den digitala konkurrensen om kunderna idag är hårdare än någonsin. Vårt uppdrag är att ligga i framkant med de senaste verktygen, teknikerna och trenderna – för att kunna ge dig ett försprång gentemot dina konkurrenter.",
-      "main-cta": "Boka en gratis konsultation"
+      "p-2": "av utvecklare, designers, SEO-experter och digitala strateger. Vi förstår att konkurrensen om kunder i dagens digitala landskap är tuffare än någonsin. Vårt uppdrag är att ligga i framkant när det gäller den senaste teknologin, verktygen och trenderna – för att ge våra kunder hållbar tillväxt och en digital fördel mot sina konkurrenter.",
+      "main-cta": "Boka en gratis konsultation",
+      "grid-services": {
+        "service-1": {
+          "title": "Webbutveckling",
+          "description": "Vi bygger anpassade webbplatser som är snabba, säkra och lätta att hantera."
+        },
+        "service-2": {
+          "title": "SEO-tjänster",
+          "description": "Vi optimerar din webbplats för att ranka högre på sökmotorer."
+        },
+        "service-3": {
+          "title": "Digital Marknadsföring",
+          "description": "Vi skapar och hanterar onlinemarknadsföringskampanjer för att hjälpa dig nå din målgrupp."
+        },
+        "service-4": {
+          "title": "Varumärkesdesign",
+          "description": "Vi designar och utvecklar e-handelswebbplatser som hjälper dig sälja mer online."
+        }
+      }
     }
   },
   "ConsultUs": {
@@ -24,6 +42,10 @@
     "button-2": "Boka en gratis konsultation",
     "button-3": "Skicka meddelande",
     "button-4": "Skickar..",
-    "error-message": "Detta fält är obligatoriskt."
+    "error-message": "Detta fält är obligatoriskt.",
+    "success-message": "Ditt meddelande har skickats framgångsrikt."
+  },
+  "Common": {
+    "contact-button": "Kontakt"
   }
 }

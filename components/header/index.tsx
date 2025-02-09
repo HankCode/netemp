@@ -6,8 +6,11 @@ import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { EnvelopeClosedIcon } from "@radix-ui/react-icons";
+import ConsultationDialog from "../consultation-dialog";
+import { useTranslations } from "next-intl";
 
 const Header = () => {
+  const t = useTranslations("Common");
   const [loading, setLoading] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -61,15 +64,13 @@ const Header = () => {
               <div>
                 <LanguageSwitcher />
               </div>
-              <Button
-                size="header"
-                onClick={handlePulseEffect}
-                variant="default"
-                className="bg-primary text-white"
-              >
-                <EnvelopeClosedIcon className="w-4 h-4 mr-1.5" />
-                Contact
-              </Button>
+              <ConsultationDialog
+                button={
+                  <Button variant="default" size="header" className="text-white bg-primary">
+                    {t("contact-button")}
+                  </Button>
+                }
+              />
             </div>
           </header>
         </div>
