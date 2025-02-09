@@ -5,7 +5,7 @@ import { LanguageSwitcher } from "../LanguageSwitcher";
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { ChatBubbleIcon, EnvelopeClosedIcon } from "@radix-ui/react-icons";
+import { EnvelopeClosedIcon } from "@radix-ui/react-icons";
 
 const Header = () => {
   const [loading, setLoading] = useState(false);
