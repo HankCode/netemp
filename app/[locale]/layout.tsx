@@ -8,6 +8,7 @@ import HeroBackground from "./_sections/_components/HeroBackground";
 import Footer from "@/components/footer";
 import { Inter, Open_Sans, Poppins } from "next/font/google";
 import { Toaster } from "@/components/ui/toaster";
+import { Metadata } from "next";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -35,6 +36,13 @@ const StyreneFont = localFont({
   variable: "--font-mcqueen",
 });
 
+// Add metadata export
+export const metadata: Metadata = {
+  title: "Nordedge | Digital Agency",
+  description:
+    "We craft all-inclusive digital solutions designed to give you an edge over your online competition.",
+};
+
 export default async function RootLayout({
   children,
   params: { locale },
@@ -43,6 +51,7 @@ export default async function RootLayout({
   params: { locale: string };
 }) {
   const messages = await getMessages();
+
   return (
     <html lang={locale}>
       <head>
