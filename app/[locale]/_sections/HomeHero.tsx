@@ -18,15 +18,15 @@ export default function HomeHero() {
 
   const t = useTranslations("HomePage");
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="relative min-h-screen overflow-hidden [&:has(video)]:dark:bg-transparent">
       {/* Video Background */}
       <div className="absolute inset-0">
         <video autoPlay muted loop playsInline className="absolute h-full w-full object-cover">
-          <source src="/video/header_5.webm" type="video/mp4" />
+          <source src="/video/hero_bg_video.mp4" type="video/mp4" />
         </video>
       </div>
       {/* Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black/80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/40" />
       {/* Content */}
       <Container className="relative z-40 text-white text-center pt-40 md:pt-56 xl:pt-64 pb-40">
         {/* <BadgeButton /> */}

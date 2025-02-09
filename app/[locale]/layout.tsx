@@ -62,9 +62,9 @@ export default async function RootLayout({
       </head>
       <body className={cn("min-h-screen bg-background antialiased", poppins.className)}>
         <NextIntlClientProvider messages={messages}>
-          <div className="relative min-h-screen bg-white dark:bg-black">
+          <div className="relative min-h-screen bg-transparent dark:bg-transparent">
             <HeroBackground />
-            <div className="relative z-10">
+            <div className="relative min-h-screen">
               <Header />
               {children}
               <Footer />
