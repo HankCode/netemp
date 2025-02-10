@@ -11,7 +11,7 @@ const avatars = [
     imageUrl: "/img/avatars/henrik.png",
     profileUrl: "https://github.com/dillionverma",
     name: "Henrik Näsmark",
-    role: "CEO & Co-Founder / Full Stack Developer",
+    role: "Lead Developer / UX-designer",
     email: "henrik@nordedge.io",
   },
   {
@@ -30,7 +30,7 @@ const avatars = [
     imageUrl: "/img/avatars/per.png",
     profileUrl: "https://github.com/BankkRoll",
     name: "Per Solander",
-    role: "Art Director / Web Designer",
+    role: "Art Director / UX & Web Designer",
   },
   {
     imageUrl: "/img/avatars/christopher.png",
