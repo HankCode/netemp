@@ -47,24 +47,16 @@ export function HomeAbout() {
     <>
       <section className="bg-transparent text-white" id="about">
         <Container section className="">
-          <div className="xl:text-2xl text-lg max-w-4xl mx-auto text-center !leading-[1.7]">
+          <div className="xl:text-2xl text-lg max-w-4xl mx-auto text-center !leading-[1.8]">
             {t("about.p-1")}
 
             <AvatarCircles className="px-2 mx-1 align-middle" numPeople={5} avatarUrls={avatars} />
             {t("about.p-2")}
           </div>
-          {/* <TextGradientScroll
-            className="xl:text-2xl text-lg max-w-4xl mx-auto !text-center !leading-[1.6]"
-            text="We are a team
-            of developers, designers, SEO experts and digital strategists who understands that the
-            competition online today for clients is though. So we stay up to date with the latest
-            tools, techniques, and trends—making sure you get an edge over your online competition
-            and hypercharge your growth."
-          /> */}
-          <div className="mt-12 text-center">
+          <div className="lg:mt-12 mt-8 text-center">
             <ButtonGrid />
           </div>
-          <div className="text-center mt-16">
+          <div className="text-center lg:mt-16 mt-10">
             <ConsultationDialog
               button={
                 // <EyeCatchingButton_v1 className="px-10 h-12 bg-white text-base">

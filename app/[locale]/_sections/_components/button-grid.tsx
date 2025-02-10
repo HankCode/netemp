@@ -27,10 +27,10 @@ export default function ButtonGrid() {
 
   return (
     <div className="w-full px-4">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 max-w-3xl mx-auto gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 max-w-3xl mx-auto gap-4">
         {services.map((item, index) => (
           <div key={index} className="flex justify-center items-center">
-            <button className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full transition-colors bg-gradient-to-br from-gray-800 to-gray-900 hover:scale-105">
+            <button className="inline-flex items-center justify-center gap-2 md:px-6 md:py-2.5 px-3 py-2 rounded-full transition-colors bg-gradient-to-br from-gray-800 to-gray-900 hover:scale-105">
               <span className={`flex items-center justify-center w-5 h-5 ${item.color}`}>
                 <SparklesIcon className="w-4 h-4" />
               </span>

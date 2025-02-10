@@ -33,7 +33,7 @@ export default function HomeHero() {
         <div className="relative text-[40px] md:text-[60px] xl:text-[74px] font-medium max-w-6xl leading-tight mx-auto">
           {t("hero.mainHeading-1")}
           <br />
-          <div className="bg-gradient-to-r from-primary via-purple-300 to-red-400 inline-block text-transparent bg-clip-text">
+          <div className="bg-gradient-to-r from-primary via-purple-300 to-red-400 font-semibold inline-block text-transparent bg-clip-text">
             {t("hero.mainHeading-2")}
           </div>
         </div>

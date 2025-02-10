@@ -29,10 +29,8 @@ export const AvatarCircles = ({ numPeople, className, avatarUrls }: AvatarCircle
               className="focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full cursor-pointer"
             >
               <img
-                className="h-10 w-10 rounded-full border-2 border-white dark:border-zinc-800 transition-transform hover:scale-105"
+                className="md:h-10 w-9 h-9 md:w-10 rounded-full border-2 border-white dark:border-zinc-900 transition-transform hover:scale-105"
                 src={avatar.imageUrl}
-                width={40}
-                height={40}
                 alt={`Avatar of ${avatar.name}`}
               />
             </div>
@@ -54,7 +52,7 @@ export const AvatarCircles = ({ numPeople, className, avatarUrls }: AvatarCircle
         </Popover>
       ))}
       {(numPeople ?? 0) > 0 && (
-        <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-black text-center text-xs font-medium text-white hover:bg-zinc-600 dark:border-zinc-800 dark:bg-white dark:text-black">
+        <div className="flex md:h-10 md:w-10 w-9 h-9 items-center justify-center rounded-full border-2 border-white bg-black text-center text-xs font-medium text-white hover:bg-zinc-600 dark:border-zinc-800 dark:bg-white dark:text-black">
           +{numPeople}
         </div>
       )}
