@@ -21,7 +21,6 @@ import { sendConsultationEmail } from "@/actions/send-consultation-email.action"
 import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { PaperPlaneIcon } from "@radix-ui/react-icons";
 import { useDiscordMessage } from "@/hooks/use-discord-message";
 import { MessageCircle } from "lucide-react";
 
