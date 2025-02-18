@@ -53,10 +53,10 @@ export function HomeAbout() {
             <AvatarCircles className="px-2 mx-1 align-middle" numPeople={5} avatarUrls={avatars} />
             {t("about.p-2")}
           </div>
-          <div className="lg:mt-12 mt-8 text-center">
+          {/* <div className="lg:mt-12 mt-8 text-center">
             <ButtonGrid />
-          </div>
-          <div className="text-center lg:mt-16 mt-10">
+          </div> */}
+          <div className="text-center lg:mt-12 mt-8">
             <ConsultationDialog
               button={
                 // <EyeCatchingButton_v1 className="px-10 h-12 bg-white text-base">

@@ -64,6 +64,11 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
+        gradient: {
+          to: {
+            backgroundPosition: "var(--bg-size) 0",
+          },
+        },
         shimmer: {
           "0%, 90%, 100%": {
             "background-position": "calc(-100% - var(--shimmer-width)) 0",
@@ -110,6 +115,7 @@ const config: Config = {
         },
       },
       animation: {
+        gradient: "gradient 8s linear infinite",
         shimmer: "shimmer 8s infinite",
         rainbow: "rainbow var(--speed, 2s) infinite linear",
         "pulse-fade": "pulseFade 0.6s ease-in-out forwards",

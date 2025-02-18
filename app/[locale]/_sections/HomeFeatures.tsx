@@ -43,18 +43,18 @@ export const HomeFeatures = () => {
         "The Air Jordan 4 Retro Reimagined Bred will release on Saturday, February 17, 2024. Your best opportunity to get these right now is by entering raffles and waiting for the official releases.",
       price: "100",
     },
-    {
-      imageSrc: "/img/jordans.webp",
-      title: "Air Jordan 4 Retro Reimagined",
-      description:
-        "The Air Jordan 4 Retro Reimagined Bred will release on Saturday, February 17, 2024. Your best opportunity to get these right now is by entering raffles and waiting for the official releases.",
-      price: "100",
-    },
+    // {
+    //   imageSrc: "/img/jordans.webp",
+    //   title: "Air Jordan 4 Retro Reimagined",
+    //   description:
+    //     "The Air Jordan 4 Retro Reimagined Bred will release on Saturday, February 17, 2024. Your best opportunity to get these right now is by entering raffles and waiting for the official releases.",
+    //   price: "100",
+    // },
   ];
 
   return (
     <div className="container mx-auto px-4 py-16">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
         {products.map((product, index) => (
           <ProductCard key={index} {...product} />
         ))}

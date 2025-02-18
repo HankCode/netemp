@@ -1,9 +1,14 @@
+"use client";
+
 import Container from "@/components/Container";
-import { Archive, ArrowRight } from "lucide-react";
+import { Archive, ArrowRight, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import ButtonGrid from "./_components/button-grid";
 import ConsultationDialog from "@/components/consultation-dialog";
 import { Button } from "@/components/ui/button";
+import { AnimatedGradientText } from "@/components/animated-gradient";
+import { cn } from "@/lib/utils";
+import { BackgroundGradient } from "@/components/ui/background-gradient";
 
 const TypeBadge = ({ title, color }: { title: string; color: string }) => {
   return (
@@ -57,11 +62,80 @@ const ServiceCard = ({
   );
 };
 
-export default function USPStorylineSection() {
+interface Product {
+  imageSrc: string;
+  title: string;
+  description: string;
+  price: string;
+}
+
+const ProductCard = ({ imageSrc, title, description, price }: Product) => {
   return (
-    <section className="">
-      <Container section className="space-y-10">
+    <BackgroundGradient className="rounded-[22px] max-w-sm p-4 sm:p-10 bg-white dark:bg-zinc-900">
+      <Image src={imageSrc} alt={title} height={400} width={400} className="object-contain" />
+      <p className="text-base sm:text-xl text-black mt-4 mb-2 dark:text-neutral-200">{title}</p>
+      <p className="text-sm text-neutral-600 dark:text-neutral-400">{description}</p>
+      <button className="rounded-full pl-4 pr-1 py-1 text-white flex items-center space-x-1 bg-black mt-4 text-xs font-bold dark:bg-zinc-800">
+        <span>Buy now </span>
+        <span className="bg-zinc-700 rounded-full text-[0.6rem] px-2 py-0 text-white">
+          ${price}
+        </span>
+      </button>
+    </BackgroundGradient>
+  );
+};
+
+export const HomeFeatures = () => {
+  const products: Product[] = [
+    {
+      imageSrc: "/img/jordans.webp",
+      title: "Air Jordan 4 Retro Reimagined",
+      description:
+        "The Air Jordan 4 Retro Reimagined Bred will release on Saturday, February 17, 2024. Your best opportunity to get these right now is by entering raffles and waiting for the official releases.",
+      price: "100",
+    },
+    {
+      imageSrc: "/img/jordans.webp",
+      title: "Air Jordan 4 Retro Reimagined",
+      description:
+        "The Air Jordan 4 Retro Reimagined Bred will release on Saturday, February 17, 2024. Your best opportunity to get these right now is by entering raffles and waiting for the official releases.",
+      price: "100",
+    },
+    // {
+    //   imageSrc: "/img/jordans.webp",
+    //   title: "Air Jordan 4 Retro Reimagined",
+    //   description:
+    //     "The Air Jordan 4 Retro Reimagined Bred will release on Saturday, February 17, 2024. Your best opportunity to get these right now is by entering raffles and waiting for the official releases.",
+    //   price: "100",
+    // },
+  ];
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      {products.map((product, index) => (
+        <ProductCard key={index} {...product} />
+      ))}
+    </div>
+  );
+};
+
+export const USPStorylineSection = () => {
+  return (
+    <section>
+      <Container section className="space-y-8 text-white">
         <div className="text-center">
+          <div className="z-10 flex items-center justify-center mb-2">
+            <AnimatedGradientText>
+              <span
+                className={cn(
+                  `inline animate-gradient bg-gradient-to-r from-[#ffaa40] via-[#9c40ff] to-[#ffaa40] bg-[length:var(--bg-size)_100%] bg-clip-text text-transparent`
+                )}
+              >
+                Our Services
+              </span>
+              <ChevronRight className="ml-1 size-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5" />
+            </AnimatedGradientText>
+          </div>
           <h1 className="relative max-w-6xl mx-auto">
             Most agencies build websites.
             <br /> We build{" "}
@@ -70,96 +144,11 @@ export default function USPStorylineSection() {
             </span>
             .
           </h1>
-          <p className="mt-6 text-lg max-w-2xl text-zinc-400 mx-auto">
-            We design holistic digital ecosystems that drive traffic, convert leads, and fuel
-            sustainable business growth.
-          </p>
         </div>
-        <div className="text-center">
-          <ConsultationDialog
-            button={
-              // <EyeCatchingButton_v1 className="px-10 h-12 bg-white text-base">
-              <Button variant="outline">
-                {/* <Calendar className="mr-1.5 !h-5 !w-5" /> */}
-                <Archive className="mr-1.5 !h-5 !w-5" />
-                {/* {t("button")} */}
-                Book a free consultation
-              </Button>
-            }
-          />
-        </div>
-        {/* <div className="space-y-12 max-w-xl">
-          <div>
-            <div className="space-y-1">
-              <h3>Discovery</h3>
-
-              <h4>Intelligent Traffic Generation</h4>
-              <p className="text-lg text-zinc-400">
-                We start by expanding your digital reach. Our smart strategies ensure your business
-                connects with a wider audience, setting the stage for exponential growth.
-              </p>
-            </div>
-            <div className="space-x-1 mt-6">
-              <TypeBadge title="SEO" color="bg-zinc-200" />
-              <TypeBadge title="PPC" color="bg-zinc-200" />
-              <TypeBadge title="Social Media" color="bg-zinc-200" />
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <h3>Creativity</h3>
-            <div className="space-x-1">
-              <TypeBadge title="Design" color="bg-zinc-200" />
-              <TypeBadge title="Content" color="bg-zinc-200" />
-              <TypeBadge title="Development" color="bg-zinc-200" />
-            </div>
-            <h4>Conversion Optimization</h4>
-            <p className="text-lg text-zinc-400">
-              Next, we refine your digital presence. By optimizing your branding and website, we
-              transform casual visitors into loyal customers, maximizing every interaction.
-            </p>
-          </div>
-
-          <div className="space-y-1">
-            <h3>Perservation</h3>
-            <div className="space-x-1">
-              <TypeBadge title="Analytics" color="bg-zinc-200" />
-              <TypeBadge title="Reporting" color="bg-zinc-200" />
-              <TypeBadge title="Strategy" color="bg-zinc-200" />
-            </div>
-            <p className="text-lg text-zinc-400">
-              The result? A powerful synergy of reach and conversion. Your business doesn't just
-              find more customers—it resonates with them, creating meaningful connections that drive
-              sustainable growth.
-            </p>
-          </div>
-        </div> */}
-        {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-fr"> */}
-        {/* <ServiceCard
-            title="Discovery"
-            subTitle="Intelligent Traffic Generation"
-            categories={[
-              "Google SEO",
-              "Content Marketing",
-              "Social Media Strategy",
-              "PPC Campaigns",
-            ]}
-            imageUrl="/img/services/discovery_deer.jpg"
-          /> */}
-        {/* <ServiceCard
-            title="Creativity"
-            subTitle="Improve First Impression"
-            categories={["Logo Design", "Website Design", "Brand Design", "Custom Design"]}
-            imageUrl="/img/services/creativity_lynx.jpg"
-          />
-          <ServiceCard
-            title="Preservation"
-            subTitle="AI-automatisation and Support"
-            categories={["Intelligent AI-chatbot", "Automated Marketing", "Data Analysis"]}
-            imageUrl="/img/services/discovery_deer.jpg"
-          /> */}
-        {/* </div> */}
+        <HomeFeatures />
       </Container>
     </section>
   );
-}
+};
+
+export default USPStorylineSection;
