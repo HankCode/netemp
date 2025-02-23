@@ -52,13 +52,13 @@ const products: Product[] = [
       "The Air Jordan 4 Retro Reimagined Bred will release on Saturday, February 17, 2024. Your best opportunity to get.",
     price: "100",
   },
-  // {
-  //   imageSrc: "/img/jordans.webp",
-  //   title: "Air Jordan 4 Retro Reimagined",
-  //   description:
-  //     "The Air Jordan 4 Retro Reimagined Bred will release on Saturday, February 17, 2024. Your best opportunity to get.",
-  //   price: "100",
-  // },
+  {
+    imageSrc: "/img/jordans.webp",
+    title: "Air Jordan 4 Retro Reimagined",
+    description:
+      "The Air Jordan 4 Retro Reimagined Bred will release on Saturday, February 17, 2024. Your best opportunity to get.",
+    price: "100",
+  },
 ];
 
 function ServiceCard({ icon, title, description, subtitle }: ServiceCardProps) {

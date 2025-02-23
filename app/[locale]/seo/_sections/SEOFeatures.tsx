@@ -31,7 +31,7 @@ export default function SEOFeatures() {
           {ai_features.map((item, idx) => (
             <li
               key={idx}
-              className="p-6 rounded-xl transition-colors bg-gradient-to-br from-gray-800 to-gray-900"
+              className="p-6 rounded-xl transition-all duration-300 bg-gradient-to-br from-gray-800 to-gray-900 hover:from-gray-800 hover:to-gray-800 hover:shadow-lg hover:scale-[1.02]"
             >
               <div className="text-primary border border-primary rounded-full p-4 w-fit">
                 {item.icon}

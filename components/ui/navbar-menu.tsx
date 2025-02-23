@@ -24,7 +24,7 @@ export const MenuItem = ({
 }: {
   setActive: (item: string) => void;
   active: string | null;
-  item: Service_Item;
+  item: string;
   children?: React.ReactNode;
 }) => {
   return (

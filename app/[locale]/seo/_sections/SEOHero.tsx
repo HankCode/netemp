@@ -38,9 +38,9 @@ const SEOHero = () => {
                   with AI-Driven SEO
                 </span>{" "}
               </div> */}
-              <p className="text-center lg:text-left max-w-xl lg:max-w-auto mx-auto lg:ml-0 mt-4 text-lg text-gray-300">
-                Our AI-powered Local SEO strategies optimize your Google Business Profile,
-                increasing visibility on Google Search & Maps.
+              <p className="text-center lg:text-left max-w-md md:max-w-xl lg:max-w-auto mx-auto lg:ml-0 mt-4 text-lg text-gray-300">
+                Our AI-powered Local SEO strategies improve your rankings on Google and boost your
+                overall online visibility.
               </p>
               <div className="mt-10 flex justify-center lg:justify-start items-center space-x-4">
                 <Button
