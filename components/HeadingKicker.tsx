@@ -2,7 +2,6 @@ import React from "react";
 import { ChevronRight } from "lucide-react";
 import { AnimatedGradientText } from "./animated-gradient";
 
-// Utility function for conditional class names
 const cn = (...classes: (string | boolean | undefined)[]): string => {
   return classes.filter(Boolean).join(" ");
 };
@@ -16,16 +15,16 @@ interface HeadingKickerProps {
   to?: string;
   showIcon?: boolean;
   className?: string;
-  alignBase?: AlignmentOption; // Base alignment (xs/mobile)
-  alignSm?: AlignmentOption; // sm breakpoint and up
-  alignLg?: AlignmentOption; // lg breakpoint and up
+  alignBase?: AlignmentOption;
+  alignSm?: AlignmentOption;
+  alignLg?: AlignmentOption;
 }
 
 const HeadingKicker: React.FC<HeadingKickerProps> = ({
   children,
-  from = "#ffaa40",
-  via = "#9c40ff",
-  to = "#ffaa40",
+  from = "indigo-500",
+  via = "red-300",
+  to = "pink-400",
   showIcon = true,
   className = "",
   alignBase = "center",
@@ -62,8 +61,7 @@ const HeadingKicker: React.FC<HeadingKickerProps> = ({
         <div className="group flex items-center">
           <span
             className={cn(
-              "inline animate-gradient bg-gradient-to-r bg-clip-text text-transparent",
-              `from-[${from}] via-[${via}] to-[${to}]` // ✅ Apply Tailwind classes correctly
+              "inline animate-gradient bg-gradient-to-r bg-clip-text text-transparent text-zinc-200"
             )}
           >
             {children}

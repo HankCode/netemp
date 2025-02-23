@@ -6,24 +6,14 @@ import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { ChevronRight } from "lucide-react";
 import { team, TeamMember } from "@/lib/constants";
+import HeadingKicker from "@/components/HeadingKicker";
 
 export default function HomeTeam() {
   return (
     <section className="w-full text-white">
       <Container section>
         <div className="text-center">
-          <div className="z-10 flex items-center justify-center mb-2">
-            <AnimatedGradientText>
-              <span
-                className={cn(
-                  `inline animate-gradient bg-gradient-to-r from-[#ffaa40] via-[#9c40ff] to-[#ffaa40] bg-[length:var(--bg-size)_100%] bg-clip-text text-transparent`
-                )}
-              >
-                Our team
-              </span>
-              <ChevronRight className="ml-1 size-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5" />
-            </AnimatedGradientText>
-          </div>
+          <HeadingKicker>Our team</HeadingKicker>
           <h1 className="relative max-w-4xl mx-auto">
             Meet the professionals
             <br />
