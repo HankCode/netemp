@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { AnimatedGradientText } from "@/components/animated-gradient";
 import { cn } from "@/lib/utils";
 import { BackgroundGradient } from "@/components/ui/background-gradient";
+import HeadingKicker from "@/components/HeadingKicker";
 
 const TypeBadge = ({ title, color }: { title: string; color: string }) => {
   return (
@@ -101,13 +102,13 @@ export const HomeFeatures = () => {
         "The Air Jordan 4 Retro Reimagined Bred will release on Saturday, February 17, 2024. Your best opportunity to get these right now is by entering raffles and waiting for the official releases.",
       price: "100",
     },
-    // {
-    //   imageSrc: "/img/jordans.webp",
-    //   title: "Air Jordan 4 Retro Reimagined",
-    //   description:
-    //     "The Air Jordan 4 Retro Reimagined Bred will release on Saturday, February 17, 2024. Your best opportunity to get these right now is by entering raffles and waiting for the official releases.",
-    //   price: "100",
-    // },
+    {
+      imageSrc: "/img/jordans.webp",
+      title: "Air Jordan 4 Retro Reimagined",
+      description:
+        "The Air Jordan 4 Retro Reimagined Bred will release on Saturday, February 17, 2024. Your best opportunity to get these right now is by entering raffles and waiting for the official releases.",
+      price: "100",
+    },
   ];
 
   return (
@@ -124,18 +125,7 @@ export const USPStorylineSection = () => {
     <section>
       <Container section className="space-y-8 text-white">
         <div className="text-center">
-          <div className="z-10 flex items-center justify-center mb-2">
-            <AnimatedGradientText>
-              <span
-                className={cn(
-                  `inline animate-gradient bg-gradient-to-r from-[#ffaa40] via-[#9c40ff] to-[#ffaa40] bg-[length:var(--bg-size)_100%] bg-clip-text text-transparent`
-                )}
-              >
-                Our Services
-              </span>
-              <ChevronRight className="ml-1 size-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5" />
-            </AnimatedGradientText>
-          </div>
+          <HeadingKicker>Our Services</HeadingKicker>
           <h1 className="relative max-w-6xl mx-auto">
             Most agencies build websites.
             <br /> We build{" "}
@@ -145,7 +135,6 @@ export const USPStorylineSection = () => {
             .
           </h1>
         </div>
-        <HomeFeatures />
       </Container>
     </section>
   );

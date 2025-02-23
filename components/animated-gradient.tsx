@@ -1,16 +1,54 @@
 import { ComponentPropsWithoutRef, ReactNode } from "react";
-
 import { cn } from "@/lib/utils";
+
+type AlignmentOption = "left" | "center" | "right";
 
 export interface AnimatedGradientTextProps extends ComponentPropsWithoutRef<"div"> {
   children: ReactNode;
+  alignBase?: AlignmentOption; // Base alignment (xs/mobile)
+  alignSm?: AlignmentOption; // sm breakpoint and up
+  alignLg?: AlignmentOption; // lg breakpoint and up
 }
 
-export function AnimatedGradientText({ children, className, ...props }: AnimatedGradientTextProps) {
+export function AnimatedGradientText({
+  children,
+  className,
+  alignBase = "center",
+  alignSm,
+  alignLg,
+  ...props
+}: AnimatedGradientTextProps) {
+  // Base alignment classes (mobile first)
+  const baseClasses = {
+    left: "mx-0 justify-start",
+    center: "mx-auto justify-center",
+    right: "ml-auto justify-end",
+  }[alignBase];
+
+  // Responsive classes
+  const smClasses = alignSm
+    ? {
+        left: "sm:mx-0 sm:justify-start",
+        center: "sm:mx-auto sm:justify-center",
+        right: "sm:ml-auto sm:justify-end",
+      }[alignSm]
+    : "";
+
+  const lgClasses = alignLg
+    ? {
+        left: "lg:mx-0 lg:justify-start",
+        center: "lg:mx-auto lg:justify-center",
+        right: "lg:ml-auto lg:justify-end",
+      }[alignLg]
+    : "";
+
   return (
     <div
       className={cn(
-        "group relative mx-auto flex max-w-fit flex-row items-center justify-center rounded-2xl bg-white/40 px-4 py-1.5 text-sm font-medium shadow-[inset_0_-8px_10px_#8fdfff1f] backdrop-blur-sm transition-shadow duration-500 ease-out [--bg-size:300%] hover:shadow-[inset_0_-5px_10px_#8fdfff3f] dark:bg-black/40",
+        "group relative flex max-w-fit flex-row items-center rounded-2xl px-4 py-1.5 text-sm font-medium transition-shadow duration-500 ease-out",
+        baseClasses,
+        smClasses,
+        lgClasses,
         className
       )}
       {...props}

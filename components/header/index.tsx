@@ -5,14 +5,18 @@ import { LanguageSwitcher } from "../LanguageSwitcher";
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { EnvelopeClosedIcon } from "@radix-ui/react-icons";
 import ConsultationDialog from "../consultation-dialog";
 import { useTranslations } from "next-intl";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Menu } from "lucide-react";
+import { NavLink } from "./navlink";
+import { navigationItems } from "@/lib/constants";
 
 const Header = () => {
   const t = useTranslations("Common");
   const [loading, setLoading] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,8 +42,7 @@ const Header = () => {
           "relative transition-colors duration-300 ease-in-out",
           isScrolled
             ? "bg-gradient-to-b from-[#020305]/90 to-[#020305]/100 backdrop-blur-sm"
-            : // ? "bg-gradient-to-b from-[#020305]/90 to-[#020305]/75 backdrop-blur-sm"
-              "bg-transparent"
+            : "bg-transparent"
         )}
       >
         <div className="mx-auto w-full md:px-20 sm:px-10 px-4">
@@ -60,17 +63,63 @@ const Header = () => {
                 src="/img/logo/nordedge_transp_whitex.png"
               />
             </Link>
-            <div className="flex items-center xl:space-x-2.5">
-              <div>
-                <LanguageSwitcher />
+
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center space-x-6">
+              <div className="flex items-center space-x-6 px-4">
+                {navigationItems.map((item) => (
+                  <NavLink key={item.href} href={item.href} onClick={() => setIsOpen(false)}>
+                    {item.label}
+                  </NavLink>
+                ))}
               </div>
+              <LanguageSwitcher />
               <ConsultationDialog
                 button={
-                  <Button variant="default" size="header" className="text-white bg-primary">
+                  <Button
+                    variant="default"
+                    size="header"
+                    className="text-white bg-gradient-to-br from-purple-700 via-indigo-600 to-primary"
+                  >
                     {t("contact-button")}
                   </Button>
                 }
               />
+            </div>
+
+            {/* Mobile Navigation */}
+            <div className="md:hidden flex items-center space-x-4">
+              <Sheet open={isOpen} onOpenChange={setIsOpen}>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className="text-white">
+                    <Menu className="h-6 w-6" />
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="right" className="w-[300px] bg-[#020305]/95 border-gray-800">
+                  <div className="flex flex-col space-y-6 mt-10">
+                    <div className="flex flex-col space-y-3">
+                      {navigationItems.map((item) => (
+                        <NavLink key={item.href} href={item.href} onClick={() => setIsOpen(false)}>
+                          {item.label}
+                        </NavLink>
+                      ))}
+                    </div>
+                    <LanguageSwitcher />
+                    <ConsultationDialog
+                      button={
+                        <Button
+                          variant="default"
+                          size="sm"
+                          className="w-full text-white bg-gradient-to-br from-purple-700 via-indigo-600 to-primary"
+                          onClick={() => setIsOpen(false)}
+                        >
+                          {t("contact-button")}
+                        </Button>
+                      }
+                    />
+                  </div>
+                </SheetContent>
+              </Sheet>
             </div>
           </header>
         </div>

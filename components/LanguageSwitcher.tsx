@@ -29,13 +29,13 @@ export const LanguageSwitcher: React.FC = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="gap-1.5 text-white">
+        <Button variant="ghost" className="gap-1.5 !px-1.5 text-white">
           <GlobeIcon className="size-5" />
           <span className="uppercase text-xs">{locale}</span>
         </Button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end" className="text-thite">
+      <DropdownMenuContent align="end" className="text-black">
         <DropdownMenuLabel>Language</DropdownMenuLabel>
         <DropdownMenuSeparator />
 

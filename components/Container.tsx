@@ -15,7 +15,7 @@ const Container = ({ className, children, page = false, section = false }: PropT
         className,
         "mx-auto max-w-screen-2xl w-full md:px-20 sm:px-10 px-5",
         page && "mt-20 sm:mt-28 ",
-        section && "py-20 md:py-32"
+        section && "py-20 md:py-32 xl:py-40"
       )}
     >
       {children}
