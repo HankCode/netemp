@@ -10,13 +10,13 @@ const HomeFiller = () => {
     <section className="bg-gray-800 relative text-white py-36 order-0 transition-colors flex flex-col antialiased items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
         {/* <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 to-transparent z-10"></div> */}
-        {/* <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-black/50 to-transparent" />
         <img
           // src="/img/bg_graph.jpg"
           src="/img/bg_graph.jpg"
           alt="Mountain background"
           className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
-        /> */}
+        />
       </div>
       <Container className="z-20 relative text-center">
         <HeadingKicker>Digital growth system</HeadingKicker>
