@@ -10,10 +10,8 @@ export default function SEOFeatures() {
     <Container className="relative lg:!pb-32" section>
       <div className="relative max-w-2xl mx-auto sm:text-center">
         <div className="relative z-10">
-          <HeadingKicker alignSm="center" alignBase="left">
-            Features
-          </HeadingKicker>
-          <h1 className="relative max-w-7xl mx-auto">
+          <HeadingKicker>Features</HeadingKicker>
+          <h1 className="relative max-w-7xl mx-auto text-center">
             Key Features of an{" "}
             <span className="font-semibold bg-gradient-to-r from-indigo-400 via-purple-300 to-red-400 inline-block text-transparent bg-clip-text">
               AI-boosted SEO Strategy

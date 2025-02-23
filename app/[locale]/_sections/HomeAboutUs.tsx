@@ -15,7 +15,7 @@ export function HomeAbout() {
     <>
       <section className="bg-transparent text-white" id="about">
         <Container section className="">
-          {/* <HeadingKicker>About us</HeadingKicker> */}
+          <HeadingKicker>About us</HeadingKicker>
           <div className="xl:text-2xl text-lg max-w-4xl mx-auto text-center !leading-[1.8]">
             {t("about.p-1")}
 
@@ -29,11 +29,7 @@ export function HomeAbout() {
             <ConsultationDialog
               button={
                 // <EyeCatchingButton_v1 className="px-10 h-12 bg-white text-base">
-                <Button
-                  variant="ghost"
-                  size="lg"
-                  className="border-[1px] border-primary !hover:border-white !hover:bg-transparent !hover:text-white"
-                >
+                <Button variant="outline" size="lg">
                   {/* <Calendar className="mr-1.5 !h-5 !w-5" /> */}
                   <Calendar className="mr-1.5 h-4 w-4" />
                   {t("about.main-cta")}

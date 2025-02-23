@@ -9,6 +9,7 @@ import Footer from "@/components/footer";
 import { Inter, Open_Sans, Poppins } from "next/font/google";
 import { Toaster } from "@/components/ui/toaster";
 import { Metadata } from "next";
+import { Navbar } from "@/components/new-nav";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -66,6 +67,7 @@ export default async function RootLayout({
             <HeroBackground />
             <div className="relative min-h-screen">
               <Header />
+              {/* <Navbar /> */}
               {children}
               <Footer />
             </div>

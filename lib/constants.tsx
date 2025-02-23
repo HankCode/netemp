@@ -1,3 +1,5 @@
+import { Rocket, BarChart, FileText, Zap, Search, BrainCircuit } from "lucide-react";
+
 export type TeamMember = {
   name: string;
   role: string;
@@ -5,6 +7,13 @@ export type TeamMember = {
   image: string;
   avatarImg: string;
   linkedin: string;
+};
+
+export type Service_Item = {
+  href: string;
+  label: string;
+  desc: string;
+  image: string;
 };
 
 export const team: TeamMember[] = [
@@ -72,13 +81,26 @@ export const team: TeamMember[] = [
   },
 ];
 
-export const navigationItems = [
-  { href: "/seo", label: "SEO-tjänster" },
-  { href: "/analytics", label: "Webb-design & utveckling" },
-  { href: "/marketing", label: "Digital Marknadsföring" },
+export const service_items = [
+  {
+    href: "/seo",
+    label: "SEO-tjänster",
+    desc: "Vi ökar din synlighet på nätet och få dig att rakna högt på Google genom våra moderna SEO-tekniker.",
+    image: "/img/services/seo.webp",
+  },
+  {
+    href: "/analytics",
+    label: "Design & webbutveckling",
+    desc: "Vi skapar funktionella och snygga webblösningar som lyfter ditt varumärke och konverterar besökare till kunder.",
+    image: "/img/services/seo.webp",
+  },
+  {
+    href: "/marketing",
+    label: "Digital Marknadsföring",
+    desc: "Vi hjälper dig att synas på Google och öka din synlighet på nätet.",
+    image: "/img/services/seo.webp",
+  },
 ];
-
-import { Rocket, BarChart, FileText, Zap, Search, BrainCircuit } from "lucide-react";
 
 export const ai_features = [
   {

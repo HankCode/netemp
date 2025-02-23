@@ -34,19 +34,27 @@ const SEOFinalCard = () => {
                   Copilot. We ensure your business remains discoverable across 200+ platforms and is
                   featured in AI-driven recommendations.
                 </p>
+                <div className="flex items-center space-x-4 mt-10">
+                  <Button
+                    size="lg"
+                    className="bg-gradient-to-br from-purple-700 via-indigo-600 to-primary text-white"
+                  >
+                    Dominate Local & AI Search
+                  </Button>
+                  <Button size="lg" variant="outline">
+                    <Calendar className="mr-2 h-4 w-4" />
+                    Second CTA
+                  </Button>
+                </div>
               </div>
-              <div className="flex flex-col items-center space-y-4">
+              {/* <div className="flex flex-col items-center space-y-4">
                 <Button
                   size="lg"
                   className="bg-gradient-to-br from-purple-700 via-indigo-600 to-primary text-white"
                 >
                   Dominate Local & AI Search
                 </Button>
-                {/* <Button size="lg" className="text-white">
-                  <Calendar className="mr-1.5 h-4 w-4" />
-                  Second CTA
-                </Button> */}
-              </div>
+              </div> */}
             </div>
           </div>
         </div>
