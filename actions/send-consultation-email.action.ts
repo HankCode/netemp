@@ -22,8 +22,8 @@ export const sendConsultationEmail = async (data: FormData) => {
     }
 
     await resend.emails.send({
-      to: process.env.CONTACT_EMAIL || "henrik@nordedge.io",
-      from: `Website <${process.env.FROM_EMAIL || "noreply@nordedge.io"}>`,
+      to: process.env.CONTACT_EMAIL || "henrik@naesmark.com",
+      from: `Website <${process.env.FROM_EMAIL || "noreply@naesmark.com"}>`,
       subject: "New Contact Form Submission",
       html: `
         <h2>New Contact Form Submission</h2>

@@ -3,6 +3,9 @@ import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
+import { ChevronDown } from "lucide-react";
+import { NavLink } from "../header/navlink";
+import { type Service_Item } from "@/lib/constants";
 
 const transition = {
   type: "spring",
@@ -26,11 +29,11 @@ export const MenuItem = ({
 }) => {
   return (
     <div onMouseEnter={() => setActive(item)} className="relative ">
-      <motion.p
-        transition={{ duration: 0.3 }}
-        className="cursor-pointer text-black hover:opacity-[0.9] dark:text-white"
-      >
-        {item}
+      <motion.p transition={{ duration: 0.3 }} className="">
+        <NavLink className="cursor-pointer flex items-center" href="#">
+          {item}
+          <ChevronDown className="size-5 pl-1" />
+        </NavLink>
       </motion.p>
       {active !== null && (
         <motion.div
@@ -43,7 +46,7 @@ export const MenuItem = ({
               <motion.div
                 transition={transition}
                 layoutId="active" // layoutId ensures smooth animation
-                className="bg-white dark:bg-black backdrop-blur-sm rounded-2xl overflow-hidden border border-black/[0.2] dark:border-white/[0.2] shadow-xl"
+                className="bg-gradient-to-b from-[#020305]/90 to-[#020305]/100 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/[0.2] shadow-xl"
               >
                 <motion.div
                   layout // layout ensures smooth animation
@@ -70,7 +73,7 @@ export const Menu = ({
   return (
     <nav
       onMouseLeave={() => setActive(null)} // resets the state
-      className="relative rounded-full border border-transparent dark:bg-black dark:border-white/[0.2] bg-white shadow-input flex justify-center space-x-4 px-8 py-6 "
+      className="relative rounded-full border border-transparent shadow-input flex justify-center space-x-4 py-6"
     >
       {children}
     </nav>
@@ -79,28 +82,28 @@ export const Menu = ({
 
 export const ProductItem = ({
   title,
-  description,
+  desc,
   href,
-  src,
+  image,
 }: {
   title: string;
-  description: string;
+  desc: string;
   href: string;
-  src: string;
+  image: string;
 }) => {
   return (
-    <Link href={href} className="flex space-x-2">
+    <Link href={href} className="flex space-x-4 items-center group">
       <Image
-        src={src}
-        width={140}
-        height={70}
+        src={image}
+        width={150}
+        height={80}
         alt={title}
-        className="flex-shrink-0 rounded-md shadow-2xl"
+        className="flex-shrink-0 rounded-md shadow-2xl border-2 border-transparent group-hover:border-2 group-hover:border-indigo-500 transition-all"
       />
-      <div>
-        <h4 className="text-xl font-bold mb-1 text-black dark:text-white">{title}</h4>
-        <p className="text-neutral-700 text-sm max-w-[10rem] dark:text-neutral-300">
-          {description}
+      <div className="">
+        <h4 className="text-xl font-medium mb-1 text-white">{title}</h4>
+        <p className="text-sm max-w-[14rem] text-neutral-400 group-hover:text-neutral-200">
+          {desc}
         </p>
       </div>
     </Link>

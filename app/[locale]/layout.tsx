@@ -6,34 +6,13 @@ import localFont from "next/font/local";
 import Header from "@/components/header";
 import HeroBackground from "./_sections/_components/HeroBackground";
 import Footer from "@/components/footer";
-import { Inter, Open_Sans, Poppins } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { Toaster } from "@/components/ui/toaster";
 import { Metadata } from "next";
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-});
-
-const StyreneFont = localFont({
-  src: [
-    {
-      path: "./StyreneB-Bold.otf",
-      weight: "700",
-      style: "bold",
-    },
-    {
-      path: "./StyreneA-Medium.otf",
-      weight: "500",
-      style: "medium",
-    },
-    {
-      path: "./StyreneA-Regular.otf",
-      weight: "400",
-      style: "normal",
-    },
-  ],
-  variable: "--font-mcqueen",
 });
 
 // Add metadata export
@@ -66,6 +45,7 @@ export default async function RootLayout({
             <HeroBackground />
             <div className="relative min-h-screen">
               <Header />
+              {/* <Navbar /> */}
               {children}
               <Footer />
             </div>
