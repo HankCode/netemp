@@ -7,21 +7,20 @@ import React from "react";
 const SEOHero = () => {
   return (
     <section className="bg-gradient-to-br min-h-screen from-gray-800 to-gray-900 text-white pt-40 md:pt-44 xl:pt-52 lg:pb-44 pb-20 relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/50 to-transparent z-20" />
       <div className="absolute inset-0 z-0">
         {/* <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 to-transparent z-10"></div> */}
-        {/* <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/40 to-transparent" />
-        <img
-          // src="/img/bg_graph.jpg"
-          src="/img/bg_core.jpg"
-          alt="Mountain background"
-          className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
-        /> */}
+      </div>
+      <div className="absolute inset-0">
+        <video autoPlay muted loop playsInline className="absolute h-full w-full object-cover">
+          <source src="/video/hero_bg_video.mp4" type="video/mp4" />
+        </video>
       </div>
       <Container>
         <div className="lg:pt-12 relative z-20">
           <div className="flex flex-col space-y-20 md:space-y-32 lg:space-y-0 items-center lg:flex-row lg:justify-between lg:items-center">
             <div className="max-w-2xl lg:max-w-5xl">
-              <HeadingKicker alignLg="left">AI-powered Local SEO</HeadingKicker>
+              <HeadingKicker alignLg="left">Services - SEO Services</HeadingKicker>
               <div className="text-center lg:text-left relative text-[35px] md:text-[50px] xl:text-[55px] font-medium max-w-6xl leading-tight mx-auto">
                 <span className="font-semibold bg-gradient-to-r from-indigo-400 via-purple-300 to-red-400 inline-block text-transparent bg-clip-text">
                   Get discovered first
