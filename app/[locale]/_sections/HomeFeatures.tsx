@@ -2,27 +2,49 @@
 
 import Container from "@/components/Container";
 import HeadingKicker from "@/components/HeadingKicker";
-import { BackgroundGradient } from "@/components/ui/background-gradient";
-import Image from "next/image";
 import React from "react";
 import { useTranslations } from "next-intl";
+import { Users, Eye, Circle } from "lucide-react";
 
-interface ProductCardProps {
-  imageSrc: string;
+// Define the type for benefit items
+type BenefitItem = {
+  icon: React.ReactNode;
   title: string;
-  description: string;
-}
+  desc: string;
+};
+
+// Define a type for our benefit keys
+type BenefitKey = "benefit-1" | "benefit-2" | "benefit-3";
 
 export default function HomeFeatures(): JSX.Element {
   const t = useTranslations("HomePage.features");
 
+  // Create benefit items array with icons and translated content
+  const benefitItems: BenefitItem[] = [
+    {
+      icon: <Circle size={24} />,
+      title: t("benefits.benefit-1.title"),
+      desc: t("benefits.benefit-1.description"),
+    },
+    {
+      icon: <Eye size={24} />,
+      title: t("benefits.benefit-2.title"),
+      desc: t("benefits.benefit-2.description"),
+    },
+    {
+      icon: <Users size={24} />,
+      title: t("benefits.benefit-3.title"),
+      desc: t("benefits.benefit-3.description"),
+    },
+  ];
+
   return (
-    <Container className="relative lg:!pb-32" section>
+    <Container className="relative lg:!pb-48" section>
       <div className="relative max-w-2xl mx-auto text-center">
         <div className="relative z-10">
           <HeadingKicker>{t("heading-kicker")}</HeadingKicker>
           <h1 className="relative max-w-7xl mx-auto text-[40px] md:text-[50px] xl:text-[60px] font-medium leading-tight">
-            {t("heading-1")} {/* <br className="hidden lg:block" /> */}
+            {t("heading-1")}{" "}
             <span className="font-semibold bg-gradient-to-r from-indigo-400 via-purple-300 to-red-400 inline-block text-transparent bg-clip-text">
               {t("heading-2")}
             </span>
@@ -36,30 +58,24 @@ export default function HomeFeatures(): JSX.Element {
           }}
         />
       </div>
-      <div className="relative mt-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {["benefit-1", "benefit-2", "benefit-3"].map((benefitKey, index) => (
-            <ProductCard
-              key={index}
-              imageSrc="/img/jordans.webp"
-              title={t(`benefits.${benefitKey}.title`)}
-              description={t(`benefits.${benefitKey}.description`)}
-            />
+      <div className="relative lg:mt-12 mt-10">
+        <ul className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          {benefitItems.map((item, idx) => (
+            <li
+              key={idx}
+              className="p-6 rounded-xl transition-all duration-300 bg-gradient-to-br from-gray-800 to-gray-900 hover:from-gray-800 hover:to-gray-800 hover:shadow-lg hover:scale-[1.02]"
+            >
+              <div className="text-primary border border-primary rounded-full p-4 w-fit">
+                {item.icon}
+              </div>
+              <h4 className="text-lg xl:text-xl text-white font-medium tracking-tighter mt-5">
+                {item.title}
+              </h4>
+              <p className="text-zinc-400 mt-2">{item.desc}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </Container>
   );
 }
-
-const ProductCard: React.FC<ProductCardProps> = ({ imageSrc, title, description }) => {
-  return (
-    <div className="max-w-sm mx-auto md:max-w-full">
-      <BackgroundGradient className="rounded-[22px] p-6 md:p-8 lg:p-10 h-full w-full bg-gradient-to-br from-gray-800 to-gray-900 pb-8">
-        <Image src={imageSrc} alt={title} height={400} width={400} className="object-contain" />
-        <p className="text-base sm:text-xl mt-4 mb-2 text-zinc-100 font-medium">{title}</p>
-        <p className="text-sm text-zinc-400">{description}</p>
-      </BackgroundGradient>
-    </div>
-  );
-};

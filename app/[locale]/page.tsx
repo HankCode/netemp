@@ -18,10 +18,10 @@ export default function HomePage() {
       <HomePartners />
       {/* <HeroUSP /> */}
       <HomeReasons />
-      <HomePartners />
+      {/* <HomePartners /> */}
       <HomeFeatures />
       <HomeFiller />
-      <HomeTeam />
+      {/* <HomeTeam /> */}
     </>
   );
 }

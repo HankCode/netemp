@@ -20,7 +20,7 @@ const SEOHero = () => {
         <div className="lg:pt-12 relative z-20">
           <div className="flex flex-col space-y-20 md:space-y-32 lg:space-y-0 items-center lg:flex-row lg:justify-between lg:items-center">
             <div className="max-w-2xl lg:max-w-5xl">
-              <HeadingKicker alignLg="left">Services - SEO Services</HeadingKicker>
+              <HeadingKicker alignLg="left">Our Services - SEO Services</HeadingKicker>
               <div className="text-center lg:text-left relative text-[35px] md:text-[50px] xl:text-[55px] font-medium max-w-6xl leading-tight mx-auto">
                 <span className="font-semibold bg-gradient-to-r from-indigo-400 via-purple-300 to-red-400 inline-block text-transparent bg-clip-text">
                   Get discovered first

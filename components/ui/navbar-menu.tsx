@@ -93,15 +93,28 @@ export const ProductItem = ({
   image: string;
   active: boolean;
 }) => {
+  // Wrapper component - either Link or div based on active status
+  const Wrapper = ({ children }: { children: React.ReactNode }) => {
+    return active ? (
+      <Link href={href} className="flex space-x-4 items-center group">
+        {children}
+      </Link>
+    ) : (
+      <div className="flex space-x-4 items-center cursor-not-allowed">{children}</div>
+    );
+  };
+
   return (
-    <Link href={href} className="flex space-x-4 items-center group">
+    <Wrapper>
       <div className="relative flex-shrink-0">
         <Image
           src={image}
           width={150}
           height={80}
           alt={title}
-          className="rounded-md shadow-2xl border-2 border-transparent group-hover:border-2 group-hover:border-indigo-500 transition-all"
+          className={`rounded-md shadow-2xl border-2 border-transparent ${
+            active ? "group-hover:border-indigo-500 transition-all" : "opacity-70"
+          }`}
         />
         {!active && (
           <div className="absolute top-2 left-2 text-white text-xs px-2 bg-primary py-1 rounded">
@@ -110,12 +123,18 @@ export const ProductItem = ({
         )}
       </div>
       <div>
-        <h4 className="text-xl font-medium mb-1 text-white">{title}</h4>
-        <p className="text-sm max-w-[14rem] text-neutral-400 group-hover:text-neutral-200">
+        <h4 className={`text-xl font-medium mb-1 ${active ? "text-white" : "text-zinc-500"}`}>
+          {title}
+        </h4>
+        <p
+          className={`text-sm max-w-[14rem] ${
+            active ? "text-neutral-400 group-hover:text-neutral-200" : "text-zinc-600"
+          }`}
+        >
           {desc}
         </p>
       </div>
-    </Link>
+    </Wrapper>
   );
 };
 

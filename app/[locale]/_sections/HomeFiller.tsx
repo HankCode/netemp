@@ -13,7 +13,7 @@ const HomeFiller: React.FC = (): JSX.Element => {
   return (
     <section className="bg-gray-800 relative text-white py-36 order-0 transition-colors flex flex-col antialiased items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-black/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/70 to-transparent" />
         <img
           src="/img/bg_graph.jpg"
           alt={t("backgroundAlt")}
