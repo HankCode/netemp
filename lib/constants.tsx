@@ -14,6 +14,7 @@ export type Service_Item = {
   label: string;
   desc: string;
   image: string;
+  active: boolean;
 };
 
 export const team: TeamMember[] = [
@@ -81,24 +82,46 @@ export const team: TeamMember[] = [
   },
 ];
 
+export const navlinks = [
+  // {
+  //   href: "/",
+  //   label: "Hem",
+  // },
+  // {
+  //   href: "/about",
+  //   label: "About us",
+  // },
+  {
+    href: "/services",
+    label: "Link 1",
+  },
+  {
+    href: "/contact",
+    label: "Link 2",
+  },
+];
+
 export const service_items = [
   {
     href: "/seo",
     label: "SEO-tjänster",
     desc: "Vi ökar din synlighet på nätet och få dig att rakna högt på Google genom våra moderna SEO-tekniker.",
     image: "/img/services/seo.webp",
+    active: true,
   },
   {
     href: "/analytics",
     label: "Design & webbutveckling",
     desc: "Vi skapar funktionella och snygga webblösningar som lyfter ditt varumärke och konverterar besökare till kunder.",
     image: "/img/services/seo.webp",
+    active: false,
   },
   {
     href: "/marketing",
     label: "Digital Marknadsföring",
     desc: "Vi hjälper dig att synas på Google och öka din synlighet på nätet.",
     image: "/img/services/seo.webp",
+    active: false,
   },
 ];
 

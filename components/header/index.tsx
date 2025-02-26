@@ -7,19 +7,19 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import ConsultationDialog from "../consultation-dialog";
 import { useTranslations } from "next-intl";
-import { Menu as MenuIcon } from "lucide-react";
+import { ChevronDown, Menu as MenuIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { NavLink } from "./navlink";
-import { service_items } from "@/lib/constants";
-import { HoveredLink, Menu, MenuItem, ProductItem } from "@/components/ui/navbar-menu";
+import { navlinks, service_items } from "@/lib/constants";
+import { Menu, MenuItem, ProductItem } from "@/components/ui/navbar-menu";
 import { type Service_Item } from "@/lib/constants";
 
 const Header = () => {
   const t = useTranslations("Common");
-  const [loading, setLoading] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -30,6 +30,10 @@ const Header = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const toggleServices = () => {
+    setServicesOpen(!servicesOpen);
+  };
 
   return (
     <header className="fixed top-0 left-0 w-full z-50">
@@ -63,6 +67,14 @@ const Header = () => {
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-6">
               <div className="flex items-center space-x-2">
+                {/* Other NavLinks */}
+                <div className="flex items-center space-x-4 px-3">
+                  {navlinks.map((item) => (
+                    <NavLink key={item.href} href={item.href} onClick={() => setIsOpen(false)}>
+                      {item.label}
+                    </NavLink>
+                  ))}
+                </div>
                 {/* DropDown NavLink */}
                 <Menu setActive={setActive}>
                   <MenuItem setActive={setActive} active={active} item="Our Services">
@@ -74,18 +86,12 @@ const Header = () => {
                           href={item.href}
                           image="https://assets.aceternity.com/demos/algochurn.webp"
                           desc={item.desc}
+                          active={item.active}
                         />
                       ))}
                     </div>
                   </MenuItem>
                 </Menu>
-
-                {/* Other NavLinks */}
-                <div className="flex items-center space-x-0 px-3">
-                  <NavLink href="/hire" onClick={() => setIsOpen(false)}>
-                    We are hiring
-                  </NavLink>
-                </div>
               </div>
 
               <div className="flex items-center space-x-2">
@@ -115,21 +121,62 @@ const Header = () => {
                 <SheetContent side="right" className="w-[300px] bg-[#020305]/95 border-gray-800">
                   <div className="flex flex-col space-y-3 mt-10 text-center">
                     <div className="flex flex-col space-y-3">
-                      <div className="font-medium text-base">Link 1</div>
-                      <div className="font-medium text-base">Link 2</div>
-                      <div className="font-medium text-base">Our Services</div>
-                      <div className="flex flex-col space-y-3 mt-6 ml-2">
-                        {service_items.map((item) => (
-                          <NavLink
-                            key={item.href}
-                            href={item.href}
-                            onClick={() => setIsOpen(false)}
+                      {/* Services Dropdown */}
+                      <div className="relative">
+                        <button
+                          onClick={toggleServices}
+                          className="font-medium text-base w-full flex items-center justify-center"
+                        >
+                          Our Services
+                          <ChevronDown
+                            className={`ml-1 h-4 w-4 transition-transform duration-200 ${
+                              servicesOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        <div className="flex flex-col space-y-2">
+                          {/* Dropdown Content */}
+                          <div
+                            className={`mt-3 ml-2 flex flex-col space-y-1 overflow-hidden transition-all duration-300 ${
+                              servicesOpen ? "max-h-96" : "max-h-0"
+                            }`}
                           >
-                            {item.label}
-                          </NavLink>
-                        ))}
+                            {service_items.map((item) => (
+                              <div key={item.href} className="relative flex justify-center">
+                                {item.active ? (
+                                  // Active item with normal link
+                                  <NavLink
+                                    href={item.href}
+                                    onClick={() => setIsOpen(false)}
+                                    className="text-white hover:text-gray-300 transition-colors"
+                                  >
+                                    {item.label}
+                                  </NavLink>
+                                ) : (
+                                  // Inactive item with no link functionality and disabled styling
+                                  <span className="text-zinc-400 cursor-not-allowed text-sm">
+                                    {item.label}
+                                  </span>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                          <div className="flex flex-col items-center space-y-2">
+                            {navlinks.map((item) => (
+                              <NavLink
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => setIsOpen(false)}
+                                className="!text-base"
+                              >
+                                {item.label}
+                              </NavLink>
+                            ))}
+                          </div>
+                        </div>
                       </div>
                     </div>
+
                     <LanguageSwitcher />
                     <ConsultationDialog
                       button={
