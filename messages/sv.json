@@ -48,10 +48,6 @@
         "service-3": {
           "title": "Digital marknadsföring",
           "description": "Vi skapar och hanterar digitala marknadsföringskampanjer för att hjälpa dig nå din målgrupp."
-        },
-        "service-4": {
-          "title": "Varumärkesdesign",
-          "description": "Vi designar och utvecklar e-handelswebbplatser som hjälper dig sälja mer online."
         }
       }
     }
@@ -73,6 +69,6 @@
     "success-message": "Ditt meddelande har skickats."
   },
   "Common": {
-    "contact-button": "Kontakt"
+    "contact-button": "Get a quote"
   }
 }

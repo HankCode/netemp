@@ -83,22 +83,22 @@ export const team: TeamMember[] = [
 ];
 
 export const navlinks = [
-  // {
-  //   href: "/",
-  //   label: "Hem",
-  // },
-  // {
-  //   href: "/about",
-  //   label: "About us",
-  // },
   {
-    href: "/services",
-    label: "Link 1",
+    href: "/",
+    label: "Hem",
   },
   {
-    href: "/contact",
-    label: "Link 2",
+    href: "/about",
+    label: "About us",
   },
+  // {
+  //   href: "/services",
+  //   label: "Link 1",
+  // },
+  // {
+  //   href: "/contact",
+  //   label: "Link 2",
+  // },
 ];
 
 export const service_items = [

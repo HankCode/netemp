@@ -17,7 +17,7 @@ export default function HomePage() {
       <HomeAbout />
       <HomePartners />
       {/* <HeroUSP /> */}
-      <HomeReasons />
+      {/* <HomeReasons /> */}
       {/* <HomePartners /> */}
       <HomeFeatures />
       <HomeFiller />

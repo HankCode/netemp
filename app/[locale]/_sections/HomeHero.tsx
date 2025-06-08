@@ -1,22 +1,16 @@
 "use client";
 
 import Container from "@/components/Container";
-import { ChevronDown } from "lucide-react";
+import { Calendar, MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
 export default function HomeHero() {
-  const [isHovered, setIsHovered] = useState(false);
-
-  const scrollToNextSection = () => {
-    const nextSection = document.getElementById("about");
-    if (nextSection) {
-      nextSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const [isOpen, setIsOpen] = useState(false);
 
   const t = useTranslations("HomePage");
+
   return (
     <div className="relative min-h-screen overflow-hidden [&:has(video)]:dark:bg-transparent">
       {/* Video Background */}
@@ -28,9 +22,8 @@ export default function HomeHero() {
       {/* Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/40" />
       {/* Content */}
-      <Container className="relative z-40 text-white text-center pt-40 md:pt-56 xl:pt-64 pb-40">
-        {/* <BadgeButton /> */}
-        <div className="relative text-[40px] md:text-[60px] xl:text-[74px] font-medium max-w-6xl leading-tight mx-auto">
+      <Container className="relative z-40 text-white text-center pt-32 md:pt-56 xl:pt-64 pb-40">
+        <div className="relative text-[44px] md:text-[60px] xl:text-[74px] font-medium max-w-6xl leading-tight mx-auto">
           {t("hero.mainHeading-1")}
           <br />
           <div className="bg-gradient-to-r from-primary via-purple-300 to-red-400 font-semibold inline-block text-transparent bg-clip-text">
@@ -40,28 +33,24 @@ export default function HomeHero() {
         <p className="xl:mb-10 mt-6 mb-8 xl:mt-8 max-w-[652px] mx-auto text-zinc-200 leading-relaxed text-lg md:text-[20px] xl:text-[22px]">
           {t("hero.subHeading")}
         </p>
-        <motion.button
-          className="group flex flex-col items-center cursor-pointer mx-auto"
-          onHoverStart={() => setIsHovered(true)}
-          onHoverEnd={() => setIsHovered(false)}
-          onClick={scrollToNextSection}
-          whileHover={{ scale: 1.1 }}
-          transition={{ type: "spring", stiffness: 400, damping: 10 }}
-        >
-          <span className="sr-only">Scroll to next section</span>
-          <motion.div
-            animate={{
-              y: [0, 10, 0],
-              transition: {
-                duration: isHovered ? 0.5 : 1.5,
-                repeat: Number.POSITIVE_INFINITY,
-                ease: "easeInOut",
-              },
-            }}
+
+        {/* Call to Action Buttons */}
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-md mx-auto">
+          <Button
+            variant="default"
+            size="lg"
+            className="w-full sm:w-auto px-8 py-3 text-white bg-gradient-to-br from-purple-700 via-indigo-600 to-primary transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98]"
+            onClick={() => setIsOpen(false)}
           >
-            <ChevronDown className="text-primary w-16 h-16 xl:h-24 xl:w-24" />
-          </motion.div>
-        </motion.button>
+            <MessageCircle className="mr-2 h-5 w-5" />
+            Primary call to action
+          </Button>
+
+          <Button variant="outline2" size="lg" className="w-full sm:w-auto px-8 py-3">
+            <Calendar className="mr-2 h-5 w-5" />
+            Secondary call to action
+          </Button>
+        </div>
       </Container>
     </div>
   );
