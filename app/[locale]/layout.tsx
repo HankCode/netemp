@@ -9,6 +9,7 @@ import Footer from "@/components/footer";
 import { Poppins } from "next/font/google";
 import { Toaster } from "@/components/ui/toaster";
 import { Metadata } from "next";
+import ScreenSizeIndicator from "@/components/screen-size-indicator";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -51,6 +52,7 @@ export default async function RootLayout({
             </div>
           </div>
           <Toaster />
+          <ScreenSizeIndicator />
         </NextIntlClientProvider>
       </body>
     </html>

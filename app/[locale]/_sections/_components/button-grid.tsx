@@ -27,7 +27,7 @@ export default function ButtonGrid() {
 
   return (
     <div className="w-full px-4">
-      <div className="grid grid-cols-2 lg:grid-cols-3 max-w-3xl mx-auto gap-4">
+      <div className="flex flex-col lg:flex-row max-w-3xl mx-auto gap-4 justify-center items-center flex-wrap">
         {services.map((item, index) => (
           <div key={index} className="flex justify-center items-center">
             <button className="inline-flex items-center justify-center gap-2 md:px-6 md:py-2.5 px-3 py-2 rounded-full transition-colors bg-gradient-to-br from-gray-800 to-gray-900 hover:scale-105">
