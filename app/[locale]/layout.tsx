@@ -9,6 +9,7 @@ import Footer from "@/components/footer";
 import { Poppins } from "next/font/google";
 import { Toaster } from "@/components/ui/toaster";
 import { Metadata } from "next";
+import ScreenSizeIndicator from "@/components/screen-size-indicator";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -39,9 +40,9 @@ export default async function RootLayout({
           content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
         />
       </head>
-      <body className={cn("min-h-screen bg-background antialiased", poppins.className)}>
+      <body className={cn("min-h-screen antialiased", poppins.className)}>
         <NextIntlClientProvider messages={messages}>
-          <div className="relative min-h-screen bg-transparent dark:bg-transparent">
+          <div className="relative min-h-screen">
             <HeroBackground />
             <div className="relative min-h-screen">
               <Header />
@@ -51,6 +52,7 @@ export default async function RootLayout({
             </div>
           </div>
           <Toaster />
+          <ScreenSizeIndicator />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -40,23 +40,14 @@ export default function HomeFeatures(): JSX.Element {
 
   return (
     <Container className="relative lg:!pb-48" section>
-      <div className="relative max-w-2xl mx-auto text-center">
-        <div className="relative z-10">
-          <HeadingKicker>{t("heading-kicker")}</HeadingKicker>
-          <h1 className="relative max-w-7xl mx-auto text-[40px] md:text-[50px] xl:text-[60px] font-medium leading-tight">
-            {t("heading-1")}{" "}
-            <span className="font-semibold bg-gradient-to-r from-indigo-400 via-purple-300 to-red-400 inline-block text-transparent bg-clip-text">
-              {t("heading-2")}
-            </span>
-          </h1>
-        </div>
-        <div
-          className="absolute inset-0 max-w-xs mx-auto h-44 blur-[118px]"
-          style={{
-            background:
-              "linear-gradient(152.92deg, rgba(99, 102, 241, 0.2) 4.54%, rgba(79, 70, 229, 0.26) 34.2%, rgba(99, 102, 241, 0.1) 77.55%)",
-          }}
-        />
+      <div className="text-center">
+        <HeadingKicker>{t("heading-kicker")}</HeadingKicker>
+        <h1 className="relative max-w-2xl mx-auto">
+          {t("heading-1")}{" "}
+          <span className="font-semibold bg-gradient-to-r from-indigo-400 via-purple-300 to-red-400 inline-block text-transparent bg-clip-text">
+            {t("heading-2")}
+          </span>
+        </h1>
       </div>
       <div className="relative lg:mt-12 mt-10">
         <ul className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">

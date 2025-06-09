@@ -48,10 +48,6 @@
         "service-3": {
           "title": "Digital Marketing",
           "description": "We create and manage online marketing campaigns to help you reach your target audience."
-        },
-        "service-4": {
-          "title": "Brand Design",
-          "description": "We design and develop e-commerce websites that help you sell more online."
         }
       }
     }
