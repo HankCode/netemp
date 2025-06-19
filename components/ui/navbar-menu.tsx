@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { NavLink } from "../header/navlink";
-import { type Service_Item } from "@/lib/constants";
 
 const transition = {
   type: "spring",

@@ -114,14 +114,14 @@ export const service_items = [
     label: "Design & webbutveckling",
     desc: "Vi skapar funktionella och snygga webblösningar som lyfter ditt varumärke och konverterar besökare till kunder.",
     image: "/img/services/seo.webp",
-    active: false,
+    active: true,
   },
   {
     href: "/marketing",
     label: "Digital Marknadsföring",
     desc: "Vi hjälper dig att synas på Google och öka din synlighet på nätet.",
     image: "/img/services/seo.webp",
-    active: false,
+    active: true,
   },
 ];
 

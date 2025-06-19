@@ -2,7 +2,7 @@ import ConsultationDialog from "@/components/consultation-dialog";
 import Container from "@/components/Container";
 import { AvatarCircles } from "@/components/ui/avatar-circles";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "lucide-react";
+import { Calendar, ChevronDown } from "lucide-react";
 import ButtonGrid from "./_components/button-grid";
 import { useTranslations } from "next-intl";
 import HeadingKicker from "@/components/HeadingKicker";
@@ -22,17 +22,19 @@ export function HomeAbout() {
             <AvatarCircles className="px-2 mx-1 align-middle" numPeople={5} TeamMembers={team} />
             {t("about.p-2")}
           </div>
-          <div className="lg:mt-12 mt-8 text-center">
+          {/* <div className="lg:mt-12 mt-8 text-center">
             <ButtonGrid />
-          </div>
-          <div className="text-center lg:mt-16 mt-10">
+          </div> */}
+          <div className="text-center lg:mt-12 mt-8">
             <ConsultationDialog
               button={
                 // <EyeCatchingButton_v1 className="px-10 h-12 bg-white text-base">
                 <Button variant="outline" size="lg">
                   {/* <Calendar className="mr-1.5 !h-5 !w-5" /> */}
-                  <Calendar className="mr-1.5 h-4 w-4" />
-                  {t("about.main-cta")}
+                  {/* <Calendar className="mr-1.5 h-4 w-4" /> */}
+                  {/* {t("about.main-cta")} */}
+                  See our services
+                  <ChevronDown className="ml-1 h-4 w-4" />
                 </Button>
               }
             />

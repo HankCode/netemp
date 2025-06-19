@@ -23,13 +23,14 @@ export const metadata: Metadata = {
     "We craft all-inclusive digital solutions designed to give you an edge over your online competition.",
 };
 
-export default async function RootLayout({
-  children,
-  params: { locale },
-}: {
+interface RootLayoutProps {
   children: React.ReactNode;
-  params: { locale: string };
-}) {
+  params: Promise<{ locale: string }>;
+}
+
+export default async function RootLayout({ children, params }: RootLayoutProps) {
+  // Await the params before accessing properties
+  const { locale } = await params;
   const messages = await getMessages();
 
   return (

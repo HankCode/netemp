@@ -7,7 +7,7 @@ import { ArrowRight } from "lucide-react";
 import React from "react";
 import { useTranslations } from "next-intl";
 
-const HomeFiller: React.FC = (): JSX.Element => {
+const HomeFiller = () => {
   const t = useTranslations("HomePage.filler");
 
   return (

@@ -16,7 +16,7 @@ type BenefitItem = {
 // Define a type for our benefit keys
 type BenefitKey = "benefit-1" | "benefit-2" | "benefit-3";
 
-export default function HomeFeatures(): JSX.Element {
+export default function HomeFeatures() {
   const t = useTranslations("HomePage.features");
 
   // Create benefit items array with icons and translated content
