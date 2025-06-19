@@ -86,7 +86,7 @@ export const InfiniteMovingLogos = ({
         )}
       >
         {items.map((item, idx) => (
-          <li className="w-[200px] max-w-full relative flex-shrink-0 px-4 py-4" key={item.name}>
+          <li className="w-[200px] max-w-full relative flex-shrink-0 px-4 py-4" key={idx}>
             <div className="flex items-center justify-center h-full">
               <img
                 src={item.imageUrl}

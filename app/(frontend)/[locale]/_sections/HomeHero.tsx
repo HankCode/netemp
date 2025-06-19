@@ -1,7 +1,7 @@
 "use client";
 
 import Container from "@/components/Container";
-import { Calendar, MessageCircle } from "lucide-react";
+import { Calendar, ChevronDown, MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
@@ -42,13 +42,13 @@ export default function HomeHero() {
             className="w-full sm:w-auto px-8 py-3 text-white bg-gradient-to-br from-purple-700 via-indigo-600 to-primary transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98]"
             onClick={() => setIsOpen(false)}
           >
-            <MessageCircle className="mr-2 h-5 w-5" />
-            Primary call to action
+            <Calendar className="mr-2 h-5 w-5" />
+            {t("hero.cta-button")}
           </Button>
 
           <Button variant="outline2" size="lg" className="w-full sm:w-auto px-8 py-3">
-            <Calendar className="mr-2 h-5 w-5" />
-            Secondary call to action
+            <ChevronDown className="mr-2 h-5 w-5" />
+            {t("hero.cta-button-2")}
           </Button>
         </div>
       </Container>
