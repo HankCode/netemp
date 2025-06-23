@@ -8,35 +8,41 @@ import { useTranslations } from "next-intl";
 
 const avatars = [
   {
-    imageUrl: "/img/avatars/henrik.png",
-    profileUrl: "https://github.com/dillionverma",
-    name: "Henrik Näsmark",
-    role: "Lead Developer / UX-designer",
-    email: "henrik@nordedge.io",
-  },
-  {
     imageUrl: "/img/avatars/johan.png",
     profileUrl: "https://github.com/sanjay-mali",
     role: "COO / SEO & Analytics",
     name: "Johan Åberg",
+    partner: false,
   },
   {
     imageUrl: "/img/avatars/andreas.png",
     profileUrl: "https://github.com/tomonarifeehan",
     name: "Andreas Alnatour",
+    email: "andreas@nordedge.io",
     role: "Photographer / SEO & Analytics Expert",
+    partner: false,
   },
+  // {
+  //   name: "Daniel Alnatour",
+  //   role: "SEO & Analytics Expert",
+  //   imageUrl: "/img/team/daniel.webp",
+  //   profileUrl: "",
+  //   partner: false,
+  // },
   {
-    imageUrl: "/img/avatars/per.png",
-    profileUrl: "https://github.com/BankkRoll",
-    name: "Per Solander",
-    role: "Art Director / UX & Web Designer",
+    imageUrl: "/img/avatars/henrik.png",
+    profileUrl: "https://github.com/dillionverma",
+    name: "Henrik Näsmark",
+    role: "Partner / Web Developer & UX Designer",
+    // email: "henrik@naesmark.com",
+    partner: true,
   },
   {
     imageUrl: "/img/avatars/christopher.png",
     profileUrl: "https://github.com/safethecode",
     name: "Christopher Johnson",
     role: "Photographer / SEO & Analytics Expert",
+    partner: false,
   },
 ];
 

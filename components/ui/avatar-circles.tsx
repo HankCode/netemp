@@ -40,7 +40,7 @@ export const AvatarCircles = ({ numPeople, className, avatarUrls }: AvatarCircle
               <div className="flex items-center space-x-3">
                 <img className="h-12 w-12 rounded-full" src={avatar.imageUrl} alt={avatar.name} />
                 <div>
-                  <h4 className="font-semibold">{avatar.name}</h4>
+                  <h5 className="font-semibold">{avatar.name}</h5>
                   <p className="text-sm text-zinc-500 dark:text-zinc-600">{avatar.role}</p>
                 </div>
               </div>
