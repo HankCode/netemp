@@ -3,7 +3,36 @@
     "hero": {
       "mainHeading-1": "Boost your digital strategy",
       "mainHeading-2": "multiply your leads",
-      "subHeading": "We craft all-inclusive digital solutions designed to give you an edge over your online competition."
+      "subHeading": "We craft all-inclusive digital solutions designed to give you an edge over your online competition.",
+      "cta-button": "Free Consultation",
+      "cta-button-2": "More about us"
+    },
+    "features": {
+      "heading-kicker": "Why choose us",
+      "heading-1": "Working with us comes with",
+      "heading-2": "amazing benefits",
+      "benefits": {
+        "benefit-1": {
+          "title": "All-in-one solution",
+          "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit, deleniti. Laudantium in nam, odio voluptas amet rem molestiae."
+        },
+        "benefit-2": {
+          "title": "Increased visibility",
+          "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit, deleniti. Laudantium in nam, odio voluptas amet rem molestiae."
+        },
+        "benefit-3": {
+          "title": "Get more customers",
+          "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit, deleniti. Laudantium in nam, odio voluptas amet rem molestiae."
+        }
+      }
+    },
+    "filler": {
+      "heading-kicker": "Digital growth system",
+      "backgroundAlt": "Graph background",
+      "heading-part1": "Most agencies build websites.",
+      "heading-part2": "We build",
+      "heading-highlight": "digital growth systems",
+      "button-text": "Get started today"
     },
     "about": {
       "p-1": "We are a team",
@@ -21,10 +50,6 @@
         "service-3": {
           "title": "Digital Marketing",
           "description": "We create and manage online marketing campaigns to help you reach your target audience."
-        },
-        "service-4": {
-          "title": "Brand Design",
-          "description": "We design and develop e-commerce websites that help you sell more online."
         }
       }
     }

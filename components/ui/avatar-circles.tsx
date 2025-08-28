@@ -2,25 +2,18 @@
 
 import { cn } from "@/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-
-interface Avatar {
-  imageUrl: string;
-  profileUrl: string;
-  name: string;
-  role: string;
-  email?: string;
-}
+import { TeamMember } from "@/lib/constants";
 
 interface AvatarCirclesProps {
   className?: string;
   numPeople?: number;
-  avatarUrls: Avatar[];
+  TeamMembers: TeamMember[];
 }
 
-export const AvatarCircles = ({ numPeople, className, avatarUrls }: AvatarCirclesProps) => {
+export const AvatarCircles = ({ numPeople, className, TeamMembers }: AvatarCirclesProps) => {
   return (
     <span className={cn("inline-flex -space-x-4 rtl:space-x-reverse", className)}>
-      {avatarUrls.map((avatar, index) => (
+      {TeamMembers.map((avatar: TeamMember, index) => (
         <Popover key={index}>
           <PopoverTrigger asChild>
             <div
@@ -30,7 +23,7 @@ export const AvatarCircles = ({ numPeople, className, avatarUrls }: AvatarCircle
             >
               <img
                 className="md:h-10 w-9 h-9 md:w-10 rounded-full border-2 border-white dark:border-zinc-900 transition-transform hover:scale-105"
-                src={avatar.imageUrl}
+                src={avatar.image}
                 alt={`Avatar of ${avatar.name}`}
               />
             </div>
@@ -38,7 +31,7 @@ export const AvatarCircles = ({ numPeople, className, avatarUrls }: AvatarCircle
           <PopoverContent className="w-64 p-4">
             <div className="space-y-2">
               <div className="flex items-center space-x-3">
-                <img className="h-12 w-12 rounded-full" src={avatar.imageUrl} alt={avatar.name} />
+                <img className="h-12 w-12 rounded-full" src={avatar.image} alt={avatar.name} />
                 <div>
                   <h5 className="font-semibold">{avatar.name}</h5>
                   <p className="text-sm text-zinc-500 dark:text-zinc-600">{avatar.role}</p>

@@ -1,51 +1,76 @@
 {
   "HomePage": {
     "hero": {
-      "mainHeading-1": "Stärk din digitala strategi,",
-      "mainHeading-2": "multiplicera dina leads",
-      "subHeading": "Vi skapar heltäckande digitala lösningar som ger dig ett försprång över din konkurrens online."
+      "mainHeading-1": "Förbättra din digitala strategi",
+      "mainHeading-2": "mångdubbla dina leads",
+      "subHeading": "Vi skapar helhetslösningar kring digital marknadsföring som ger dig ett övertag mot din konkurrens.",
+      "cta-button": "Gratis Konsultation",
+      "cta-button-2": "Mer om oss"
+    },
+    "features": {
+      "heading-kicker": "Varför välja oss",
+      "heading-1": "Att arbeta med oss ger",
+      "heading-2": "fantastiska fördelar",
+      "benefits": {
+        "benefit-1": {
+          "title": "Helhetslösning",
+          "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit, deleniti. Laudantium in nam, odio voluptas amet rem molestiae."
+        },
+        "benefit-2": {
+          "title": "Ökad synlighet",
+          "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit, deleniti. Laudantium in nam, odio voluptas amet rem molestiae."
+        },
+        "benefit-3": {
+          "title": "Få fler kunder",
+          "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit, deleniti. Laudantium in nam, odio voluptas amet rem molestiae."
+        }
+      }
+    },
+    "filler": {
+      "heading-kicker": "Digitalt tillväxtsystem",
+      "backgroundAlt": "Graf bakgrund",
+      "heading-part1": "De flesta byråer bygger webbplatser.",
+      "heading-part2": "Vi bygger",
+      "heading-highlight": "digitala tillväxtsystem",
+      "button-text": "Kom igång idag"
     },
     "about": {
       "p-1": "Vi är ett team",
-      "p-2": "av utvecklare, designers, SEO-experter och digitala strateger. Vi förstår att konkurrensen om kunder i dagens digitala landskap är tuffare än någonsin. Vårt uppdrag är att ligga i framkant när det gäller den senaste teknologin, verktygen och trenderna – för att ge våra kunder hållbar tillväxt och en digital fördel mot sina konkurrenter.",
+      "p-2": "av utvecklare, designers, SEO-experter och digitala strateger. Vi förstår att konkurrensen om kunder i den digitala världen idag är tuffare än någonsin. Vår mission är att ligga i framkant med den senaste tekniken, verktygen och trenderna—för att ge våra kunder hållbar tillväxt och ett digitalt övertag över deras konkurrenter.",
       "main-cta": "Boka en gratis konsultation",
       "grid-services": {
         "service-1": {
           "title": "Webbutveckling",
-          "description": "Vi bygger anpassade webbplatser som är snabba, säkra och lätta att hantera."
+          "description": "Vi bygger skräddarsydda webbplatser som är snabba, säkra och enkla att hantera."
         },
         "service-2": {
           "title": "SEO-tjänster",
           "description": "Vi optimerar din webbplats för att ranka högre på sökmotorer."
         },
         "service-3": {
-          "title": "Digital Marknadsföring",
-          "description": "Vi skapar och hanterar onlinemarknadsföringskampanjer för att hjälpa dig nå din målgrupp."
-        },
-        "service-4": {
-          "title": "Varumärkesdesign",
-          "description": "Vi designar och utvecklar e-handelswebbplatser som hjälper dig sälja mer online."
+          "title": "Digital marknadsföring",
+          "description": "Vi skapar och hanterar digitala marknadsföringskampanjer för att hjälpa dig nå din målgrupp."
         }
       }
     }
   },
   "ConsultUs": {
     "title": "Kontakta oss",
-    "p-1": "Fyll i formuläret nedan så återkommer vi till dig så snart som möjligt.",
+    "p-1": "Fyll i formuläret nedan, så återkommer vi så snart som möjligt.",
     "label-1": "Namn",
     "label-2": "E-post",
     "label-3": "Meddelande",
-    "placeholder-1": "John Doe",
-    "placeholder-2": "example@domain.com",
-    "placeholder-3": "Skriv ditt meddelande här..",
+    "placeholder-1": "Anders Andersson",
+    "placeholder-2": "exempel@domain.com",
+    "placeholder-3": "Skriv ditt meddelande här...",
     "button": "Boka en gratis konsultation",
     "button-2": "Boka en gratis konsultation",
     "button-3": "Skicka meddelande",
-    "button-4": "Skickar..",
-    "error-message": "Detta fält är obligatoriskt.",
-    "success-message": "Ditt meddelande har skickats framgångsrikt."
+    "button-4": "Skickar...",
+    "error-message": "Detta fält krävs.",
+    "success-message": "Ditt meddelande har skickats."
   },
   "Common": {
-    "contact-button": "Kontakt"
+    "contact-button": "Get a quote"
   }
 }
