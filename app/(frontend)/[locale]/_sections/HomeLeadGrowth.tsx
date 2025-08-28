@@ -41,7 +41,7 @@ export default function HomeLeadGrowth() {
     },
     {
       icon: <Users className="w-6 h-6" />,
-      name: "Branding & Web Design",
+      name: "Web Design & UX",
       multiplier: 2.5,
       color: "from-purple-300 to-red-400",
     },
@@ -84,14 +84,14 @@ export default function HomeLeadGrowth() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Side - Services Stack */}
           <div className="space-y-4">
-            <div className="text-center lg:text-left mb-8">
+            {/* <div className="text-center lg:text-left mb-8">
               <h3 className="text-2xl font-medium tracking-tighter text-white mb-2">
                 Our Services Working Together
               </h3>
               <p className="text-zinc-400">
                 Each service builds upon the last, multiplying your results
               </p>
-            </div>
+            </div> */}
 
             {services.map((service, index) => (
               <div
@@ -174,11 +174,11 @@ export default function HomeLeadGrowth() {
               </div>
 
               {/* Progress Bars */}
-              <div className="space-y-4 mb-8">
+              <div className="space-y-1.5 mb-6">
                 {services.map((service, index) => (
                   <div key={index} className="flex items-center gap-6">
-                    <div className="w-40 text-right text-base text-zinc-400">{service.name}</div>
-                    <div className="flex-1 bg-gray-800 rounded-full h-3 overflow-hidden">
+                    <div className="w-40 text-right text-sm text-zinc-400">{service.name}</div>
+                    <div className="flex-1 bg-gray-800 rounded-full h-2 overflow-hidden">
                       <div
                         className={`h-full bg-gradient-to-r ${service.color} transition-all duration-1000 ${
                           index <= activeService ? "opacity-100" : "opacity-30"

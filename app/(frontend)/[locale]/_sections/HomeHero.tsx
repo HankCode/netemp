@@ -46,7 +46,7 @@ export default function HomeHero() {
             {t("hero.cta-button")}
           </Button>
 
-          <Button variant="outline2" size="lg" className="w-full sm:w-auto px-8 py-3">
+          <Button variant="outline" size="lg" className="w-full sm:w-auto px-8 py-3">
             <ChevronDown className="mr-2 h-5 w-5" />
             {t("hero.cta-button-2")}
           </Button>
